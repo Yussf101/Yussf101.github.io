@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460" role="img" aria-label="Editorial monochrome portrait placeholder for Youssef FATIMI">
+  <defs>
+    <linearGradient id="bgMono" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#222220" />
+      <stop offset="100%" stop-color="#141414" />
+    </linearGradient>
+    <pattern id="gridMono" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#f5f4f0" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="400" height="460" fill="url(#bgMono)" />
+  <rect width="400" height="460" fill="url(#gridMono)" />
+  <circle cx="200" cy="175" r="56" fill="#d8d6d0" opacity="0.92" />
+  <path d="M 96 392 C 96 300 142 258 200 258 C 258 258 304 300 304 392 L 304 460 L 96 460 Z" fill="#d8d6d0" opacity="0.92" />
+  <rect x="28" y="28" width="344" height="404" fill="none" stroke="#f5f4f0" stroke-opacity="0.18" stroke-width="1" />
+  <text x="44" y="58" fill="#f5f4f0" fill-opacity="0.72" font-family="monospace" font-size="13" letter-spacing="2">YF // INSEA RABAT</text>
+  <rect x="44" y="394" width="212" height="28" rx="6" fill="#141414" fill-opacity="0.88" />
+  <text x="56" y="413" fill="#f5f4f0" font-family="sans-serif" font-weight="600" font-size="12" letter-spacing="0.8">DROP public/portrait.jpg</text>
+</svg>
