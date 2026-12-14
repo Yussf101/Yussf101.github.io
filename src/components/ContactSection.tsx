@@ -48,22 +48,20 @@ export function ContactSection() {
     <section id="contact" data-sc-section className="section-wrap">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* Left Column */}
-        <div className="lg:col-span-5 space-y-6" data-sc-cue>
-          <h2 className="section-h2">{UI_COPY.contact.heading[lang]}</h2>
+        <div className="contact-opening lg:col-span-5 space-y-6" data-sc-cue>
+          <h2>{UI_COPY.contact.heading[lang]}</h2>
 
-          <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--sc-ink-soft)" }}>
-            {UI_COPY.contact.subtitle[lang]}
-          </p>
+          <p>{UI_COPY.contact.subtitle[lang]}</p>
 
-          <div className="space-y-3 pt-2">
+          <div className="space-y-2 pt-4">
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${CANDIDATE.email}`}
-                className="inline-flex items-center gap-1.5 text-lg sm:text-xl font-semibold tracking-[-0.02em] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xl font-medium tracking-[-0.015em] transition hover:opacity-70"
                 style={{ color: "var(--sc-ink)" }}
               >
                 <span>{CANDIDATE.email}</span>
-                <ArrowUpRight size={18} />
+                <ArrowUpRight size={17} />
               </a>
 
               <button
@@ -93,18 +91,18 @@ export function ContactSection() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 pt-2">
+          <div className="flex flex-wrap items-center gap-6 pt-1">
             <a
               href={CANDIDATE.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="wave-target inline-flex items-center gap-2 text-sm font-medium hover:underline"
+              className="wave-target inline-flex items-center gap-2 text-[17px] font-medium transition hover:opacity-70"
               style={{ color: "var(--sc-ink)" }}
             >
-              <Linkedin size={17} />
+              <Linkedin size={18} />
               <span>LinkedIn</span>
-              <WaveIcon size={15}>
-                <ArrowUpRight size={15} />
+              <WaveIcon size={16}>
+                <ArrowUpRight size={16} />
               </WaveIcon>
             </a>
 
@@ -112,26 +110,25 @@ export function ContactSection() {
               href={CANDIDATE.github}
               target="_blank"
               rel="noreferrer"
-              className="wave-target inline-flex items-center gap-2 text-sm font-medium hover:underline"
+              className="wave-target inline-flex items-center gap-2 text-[17px] font-medium transition hover:opacity-70"
               style={{ color: "var(--sc-ink)" }}
             >
-              <Github size={17} />
+              <Github size={18} />
               <span>GitHub</span>
-              <WaveIcon size={15}>
-                <ArrowUpRight size={15} />
+              <WaveIcon size={16}>
+                <ArrowUpRight size={16} />
               </WaveIcon>
             </a>
           </div>
         </div>
 
         {/* Right Column: Underline-only Draft Form */}
-        <form onSubmit={handleSubmit} className="contact-form lg:col-span-7 space-y-8" data-sc-cue noValidate>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <label className="block space-y-1">
-              <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--sc-ink-soft)" }}>
-                {UI_COPY.contact.formNameLabel[lang]}
-              </span>
+        <form onSubmit={handleSubmit} className="contact-form lg:col-span-7 space-y-8 pt-2" data-sc-cue noValidate>
+          <div className="contact-form-row">
+            <div>
+              <label htmlFor="contact-name">{UI_COPY.contact.formNameLabel[lang]}</label>
               <input
+                id="contact-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -139,13 +136,12 @@ export function ContactSection() {
                 className="contact-input"
                 required
               />
-            </label>
+            </div>
 
-            <label className="block space-y-1">
-              <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--sc-ink-soft)" }}>
-                {UI_COPY.contact.formEmailLabel[lang]}
-              </span>
+            <div>
+              <label htmlFor="contact-email">{UI_COPY.contact.formEmailLabel[lang]}</label>
               <input
+                id="contact-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -153,27 +149,26 @@ export function ContactSection() {
                 className="contact-input"
                 required
               />
-            </label>
+            </div>
           </div>
 
-          <label className="block space-y-1">
-            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--sc-ink-soft)" }}>
-              {UI_COPY.contact.formMsgLabel[lang]}
-            </span>
+          <div>
+            <label htmlFor="contact-message">{UI_COPY.contact.formMsgLabel[lang]}</label>
             <textarea
-              rows={3}
+              id="contact-message"
+              rows={4}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={UI_COPY.contact.formMsgPlaceholder[lang]}
-              className="contact-input resize-y"
+              className="contact-input min-h-[148px] resize-y"
               required
             />
-          </label>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-5">
             <button
               type="submit"
-              className="draft-button wave-target inline-flex items-center gap-2.5 min-h-[56px] px-[22px] py-4 rounded-[6px] text-[15px] font-semibold tracking-[-0.015em] cursor-pointer transition hover:opacity-90"
+              className="draft-button wave-target inline-flex items-center gap-2.5 min-h-[56px] px-[22px] py-4 rounded-[6px] text-[17px] font-semibold tracking-[-0.015em] cursor-pointer transition hover:opacity-90"
               style={{ backgroundColor: "var(--sc-ink)", color: "var(--sc-canvas)" }}
             >
               <span>{UI_COPY.contact.formSubmit[lang]}</span>
@@ -183,7 +178,7 @@ export function ContactSection() {
             </button>
 
             {formStatus && (
-              <p role="status" aria-live="polite" className="text-xs sm:text-sm" style={{ color: "var(--sc-ink-soft)" }}>
+              <p role="status" aria-live="polite" className="text-xs sm:text-sm m-0" style={{ color: "var(--sc-ink-soft)" }}>
                 {formStatus}
               </p>
             )}

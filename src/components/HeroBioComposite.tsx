@@ -6,9 +6,14 @@ import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, UI_COPY } from "@/data/portfolio";
 import { clamp, computePortraitFrame, damp } from "@/lib/motionMath";
 import { HeroWebGLBackground } from "./HeroWebGLBackground";
+import { ScrambleTitle } from "./ScrambleTitle";
 import { WaveIcon } from "./WaveIcon";
 
-export function HeroBioComposite() {
+interface HeroBioCompositeProps {
+  scrambleTrigger: number;
+}
+
+export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
   const { lang } = usePortfolio();
   const heroPortraitRef = useRef<HTMLAnchorElement | null>(null);
   const bioPortraitRef = useRef<HTMLElement | null>(null);
@@ -59,10 +64,6 @@ export function HeroBioComposite() {
 
     let startY = 0;
     let travelDist = 1;
-    let dx = 0;
-    let dy = 0;
-    let startScaleX = 0.78;
-    let startScaleY = 0.78;
     let targetLeft = 0;
     let targetTop = 0;
     let targetW = 320;
@@ -87,21 +88,6 @@ export function HeroBioComposite() {
       startY = Math.max(0, heroDocTop - (window.innerHeight - hRect.height) + 24);
       const endY = Math.max(startY + 120, bioDocTop - (window.innerHeight - bRect.height) * 0.5);
       travelDist = Math.max(120, endY - startY);
-
-      targetW = bRect.width;
-      targetH = bRect.height;
-      targetLeft = bRect.left;
-      targetTop = bRect.top;
-
-      const heroCenterX = hRect.left + hRect.width / 2;
-      const heroCenterY = hRect.top + hRect.height / 2;
-      const bioCenterX = bRect.left + bRect.width / 2;
-      const bioCenterY = bRect.top + bRect.height / 2;
-
-      dx = heroCenterX - bioCenterX;
-      dy = heroCenterY - bioCenterY;
-      startScaleX = hRect.width / Math.max(1, bRect.width);
-      startScaleY = hRect.height / Math.max(1, bRect.height);
     };
 
     const tick = (now: number) => {
@@ -188,8 +174,12 @@ export function HeroBioComposite() {
         <HeroWebGLBackground />
 
         <h1 className="hero-display-title">
-          <span className="block">{UI_COPY.hero.line1}</span>
-          <span className="block">{UI_COPY.hero.line2}</span>
+          <span className="block">
+            <ScrambleTitle text={UI_COPY.hero.line1} triggerKey={scrambleTrigger} />
+          </span>
+          <span className="block">
+            <ScrambleTitle text={UI_COPY.hero.line2} triggerKey={scrambleTrigger} />
+          </span>
         </h1>
 
         <a
@@ -205,9 +195,9 @@ export function HeroBioComposite() {
           />
         </a>
 
-        <div className="hero-corner-meta">
-          <span>{UI_COPY.hero.yearBadge}</span>
-          <span className="font-mono text-xs sm:text-[13px] text-right">
+        <div className="hero-footer">
+          <span className="hero-year">{UI_COPY.hero.yearBadge}</span>
+          <span className="hero-focus">
             {"{{ "}
             {UI_COPY.hero.terminalTag}
             <span ref={caretRef} className="terminal-caret" data-running="true" aria-hidden="true" />
@@ -248,18 +238,13 @@ export function HeroBioComposite() {
               <span className="block">{UI_COPY.biography.greetingLine1[lang]}</span>
               <span className="block">{UI_COPY.biography.greetingLine2[lang]}</span>
             </h2>
-            <p className="text-lg sm:text-xl font-medium mb-6" style={{ color: "var(--sc-ink)" }}>
-              {UI_COPY.biography.subtitle[lang]}
-            </p>
-            <div className="pt-5 border-t" style={{ borderColor: "var(--line)" }}>
-              <p className="text-xs uppercase tracking-wider mb-1" style={{ color: "var(--sc-ink-soft)" }}>
-                {UI_COPY.biography.studyingLabel[lang]}
-              </p>
-              <p className="font-semibold text-base" style={{ color: "var(--sc-ink)" }}>
-                {UI_COPY.biography.institution}
-              </p>
-              <p className="text-sm" style={{ color: "var(--sc-ink-soft)" }}>
-                {UI_COPY.biography.major[lang]} · {CANDIDATE.location[lang]}
+            <p className="bio-role">{UI_COPY.biography.subtitle[lang]}</p>
+            <div className="bio-current">
+              <span className="bio-current-label">{UI_COPY.biography.studyingLabel[lang]}</span>
+              <p>
+                <strong className="block">{UI_COPY.biography.institution}</strong>
+                <span className="block">{UI_COPY.biography.major[lang]}</span>
+                <span className="block">{CANDIDATE.location[lang]}</span>
               </p>
             </div>
           </div>
@@ -272,23 +257,19 @@ export function HeroBioComposite() {
             />
           </figure>
 
-          <div className="space-y-6" data-sc-cue>
-            <p className="text-base sm:text-[17px] leading-[1.65]" style={{ color: "var(--sc-ink-soft)" }}>
+          <div className="bio-description" data-sc-cue>
+            <p className="bio-lead">
               {UI_COPY.biography.leadBeforeStrong1[lang]}
-              <strong className="font-semibold" style={{ color: "var(--sc-ink)" }}>
-                {UI_COPY.biography.leadStrong1[lang]}
-              </strong>
+              <strong>{UI_COPY.biography.leadStrong1[lang]}</strong>
               {UI_COPY.biography.leadMiddle[lang]}
-              <strong className="font-semibold" style={{ color: "var(--sc-ink)" }}>
-                {UI_COPY.biography.leadStrong2[lang]}
-              </strong>
+              <strong>{UI_COPY.biography.leadStrong2[lang]}</strong>
               {UI_COPY.biography.leadAfter[lang]}
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="wave-target inline-flex items-center gap-2.5 px-5 min-h-[52px] rounded-[6px] text-base font-semibold tracking-[-0.025em] transition hover:opacity-90"
+                className="wave-target inline-flex items-center gap-3 px-4 min-h-[52px] rounded-[6px] text-base font-semibold tracking-[-0.025em] transition hover:opacity-85"
                 style={{ backgroundColor: "var(--sc-ink)", color: "var(--sc-canvas)" }}
               >
                 <span>{UI_COPY.biography.exploreCta[lang]}</span>
@@ -300,10 +281,10 @@ export function HeroBioComposite() {
               <a
                 href={CANDIDATE.cvFiles[lang]}
                 download={CANDIDATE.cvDownloadNames[lang]}
-                className="wave-target inline-flex items-center gap-2.5 px-5 min-h-[52px] rounded-[6px] text-base font-semibold border transition hover:opacity-80"
+                className="wave-target inline-flex items-center gap-3 px-4 min-h-[52px] rounded-[6px] text-base font-semibold tracking-[-0.025em] border transition hover:opacity-75"
                 style={{
-                  borderColor: "var(--sc-hairline-strong)",
-                  backgroundColor: "var(--sc-surface)",
+                  borderColor: "var(--sc-ink)",
+                  backgroundColor: "transparent",
                   color: "var(--sc-ink)",
                 }}
               >

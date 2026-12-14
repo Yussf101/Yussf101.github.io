@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUp, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, UI_COPY } from "@/data/portfolio";
 import { WaveIcon } from "./WaveIcon";
@@ -22,7 +22,7 @@ function createWalkers(count: number, scaleMin: number, scaleMax: number, shades
     list.push({
       x: (i / count) * 1.1 - 0.05,
       speed: (0.028 + (i % 4) * 0.008) * dir,
-      scale: scaleMin + ((i * 37) % 100) / 100 * (scaleMax - scaleMin),
+      scale: scaleMin + (((i * 37) % 100) / 100) * (scaleMax - scaleMin),
       phase: i * 1.3,
       dir,
       shade: shades[i % shades.length],
@@ -49,19 +49,16 @@ function drawSilhouette(
   ctx.strokeStyle = shade;
   ctx.lineCap = "round";
 
-  // Head
   ctx.beginPath();
   ctx.arc(xPx, groundY - legH - torsoH - headR * 1.15, headR, 0, Math.PI * 2);
   ctx.fill();
 
-  // Torso
   ctx.lineWidth = Math.max(4, h * 0.12);
   ctx.beginPath();
   ctx.moveTo(xPx, groundY - legH - torsoH + headR * 0.2);
   ctx.lineTo(xPx, groundY - legH);
   ctx.stroke();
 
-  // Legs
   ctx.lineWidth = Math.max(3, h * 0.065);
   ctx.beginPath();
   ctx.moveTo(xPx, groundY - legH);
@@ -70,7 +67,6 @@ function drawSilhouette(
   ctx.lineTo(xPx + swing, groundY);
   ctx.stroke();
 
-  // Arms
   ctx.lineWidth = Math.max(2.5, h * 0.05);
   ctx.beginPath();
   ctx.moveTo(xPx, groundY - legH - torsoH * 0.8);
@@ -172,58 +168,58 @@ export function InteractiveFooter() {
     <footer className="site-footer">
       {/* Top 3-Column Dark Footer Info */}
       <div className="footer-top">
-        <div className="space-y-2">
-          <p className="text-2xl font-bold tracking-[-0.04em] m-0">{CANDIDATE.shortName}.</p>
-          <p className="text-sm" style={{ color: "#b5b5b5" }}>
+        <div className="space-y-2.5">
+          <p className="text-[34px] leading-none font-bold tracking-[-0.04em] m-0">{CANDIDATE.shortName}.</p>
+          <p className="text-[17px] leading-[1.45] max-w-[24ch] m-0" style={{ color: "#b5b5b5" }}>
             {UI_COPY.footer.role[lang]}
           </p>
         </div>
 
-        <div className="space-y-3">
-          <p className="text-xs uppercase tracking-wider font-semibold" style={{ color: "#b5b5b5" }}>
+        <div className="space-y-3.5">
+          <p className="text-base font-medium m-0" style={{ color: "#b5b5b5" }}>
             {UI_COPY.footer.exploreTitle[lang]}
           </p>
-          <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <a href="#projects" className="hover:underline">
+          <nav className="flex flex-wrap gap-x-6 gap-y-2.5 text-lg">
+            <a href="#projects" className="transition hover:opacity-70">
               {UI_COPY.nav.primaryLinks[0].label[lang]}
             </a>
-            <a href="#biography" className="hover:underline">
+            <a href="#biography" className="transition hover:opacity-70">
               {UI_COPY.nav.primaryLinks[1].label[lang]}
             </a>
-            <a href="#skills" className="hover:underline">
+            <a href="#skills" className="transition hover:opacity-70">
               {UI_COPY.nav.secondaryLinks[0].label[lang]}
             </a>
-            <a href="#experience" className="hover:underline">
+            <a href="#experience" className="transition hover:opacity-70">
               {UI_COPY.nav.secondaryLinks[1].label[lang]}
             </a>
-            <a href="#contact" className="hover:underline">
+            <a href="#contact" className="transition hover:opacity-70">
               {UI_COPY.nav.primaryLinks[2].label[lang]}
             </a>
             <a
               href={CANDIDATE.cvFiles[lang]}
               download={CANDIDATE.cvDownloadNames[lang]}
-              className="hover:underline"
+              className="transition hover:opacity-70"
             >
               CV (PDF)
             </a>
-            <a href={CANDIDATE.github} target="_blank" rel="noreferrer" className="hover:underline">
+            <a href={CANDIDATE.github} target="_blank" rel="noreferrer" className="transition hover:opacity-70">
               GitHub
             </a>
           </nav>
         </div>
 
-        <div className="footer-contact-col space-y-2">
-          <p className="text-xs uppercase tracking-wider font-semibold" style={{ color: "#b5b5b5" }}>
+        <div className="footer-contact-col space-y-3">
+          <p className="text-base font-medium m-0" style={{ color: "#b5b5b5" }}>
             {UI_COPY.footer.touchTitle[lang]}
           </p>
           <a
             href={`mailto:${CANDIDATE.email}`}
-            className="inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+            className="inline-flex items-center gap-1.5 text-lg font-medium transition hover:opacity-70"
           >
             <span>{CANDIDATE.email}</span>
-            <ArrowUpRight size={14} />
+            <ArrowUpRight size={17} />
           </a>
-          <p className="text-xs" style={{ color: "#b5b5b5" }}>
+          <p className="text-sm m-0" style={{ color: "#b5b5b5" }}>
             {UI_COPY.footer.copyright}
           </p>
         </div>
@@ -235,17 +231,17 @@ export function InteractiveFooter() {
           <p>{UI_COPY.footer.finaleHeading[lang]}</p>
           <a
             href="#top"
-            className="wave-target inline-flex items-center gap-2 text-xs sm:text-sm font-medium shrink-0 hover:underline"
+            className="wave-target inline-flex items-center gap-2 text-base font-medium shrink-0 transition hover:opacity-75"
             style={{ color: "#f8f7f4" }}
           >
             <span>{UI_COPY.footer.backToTop[lang]}</span>
-            <WaveIcon size={15}>
-              <ArrowUp size={15} />
+            <WaveIcon size={16}>
+              <ArrowUp size={16} />
             </WaveIcon>
           </a>
         </div>
 
-        {/* Full-bleed white interactive depth scene */}
+        {/* Clean full-bleed white interactive depth scene (clickable to pause/resume, no Pause pill) */}
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
@@ -258,7 +254,6 @@ export function InteractiveFooter() {
             {CANDIDATE.watermark}
           </span>
 
-          {/* z-index 1: Background walkers */}
           <canvas
             ref={backCanvasRef}
             aria-hidden="true"
@@ -266,7 +261,6 @@ export function InteractiveFooter() {
             style={{ zIndex: 1 }}
           />
 
-          {/* z-index 2: Centered crisp editorial standing figure */}
           <svg
             viewBox="0 0 180 260"
             aria-hidden="true"
@@ -274,43 +268,29 @@ export function InteractiveFooter() {
             style={{ height: "min(300px, calc(100% - 24px))", width: "auto", zIndex: 2 }}
           >
             <circle cx="90" cy="46" r="22" fill="#141414" />
-            <path d="M 52 146 C 52 96 68 78 90 78 C 112 78 128 96 128 146 L 120 250 L 96 250 L 92 174 L 88 174 L 84 250 L 60 250 Z" fill="#141414" />
+            <path
+              d="M 52 146 C 52 96 68 78 90 78 C 112 78 128 96 128 146 L 120 250 L 96 250 L 92 174 L 88 174 L 84 250 L 60 250 Z"
+              fill="#141414"
+            />
             <rect x="76" y="102" width="28" height="22" rx="4" fill="#f7f4f0" />
             <circle cx="90" cy="113" r="4" fill="#141414" />
           </svg>
 
-          {/* z-index 3: Foreground walkers */}
           <canvas
             ref={frontCanvasRef}
             aria-hidden="true"
             className="absolute inset-0 w-full h-full pointer-events-none"
             style={{ zIndex: 3 }}
           />
-
-          {/* Subtle Pause / Resume affordance pill */}
-          <span
-            aria-hidden="true"
-            className="absolute bottom-3 right-4 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border"
-            style={{
-              backgroundColor: "rgba(255,255,255,0.92)",
-              color: "#141414",
-              borderColor: "rgba(20,20,20,0.2)",
-            }}
-          >
-            {paused ? <Play size={12} /> : <Pause size={12} />}
-            <span>{paused ? (lang === "fr" ? "Reprendre" : "Resume") : lang === "fr" ? "Pause" : "Pause"}</span>
-          </span>
         </button>
 
         <span id="footer-scene-desc" className="sr-only">
           {UI_COPY.footer.sceneDescription[lang]}
         </span>
 
+        {/* Clean single-line bottom strip (duplicate Back to top removed) */}
         <div className="footer-scene-bottom">
-          <small className="text-xs">{UI_COPY.footer.thanks[lang]}</small>
-          <a href="#top" className="text-xs hover:underline" style={{ color: "#f8f7f4" }}>
-            {UI_COPY.footer.backToTop[lang]} ↑
-          </a>
+          <small className="text-sm">{UI_COPY.footer.thanks[lang]}</small>
         </div>
       </div>
     </footer>

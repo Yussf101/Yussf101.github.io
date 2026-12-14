@@ -85,6 +85,29 @@ export const CANDIDATE = {
 } as const;
 
 export const UI_COPY = {
+  intro: {
+    command: "youssef@insea:~$ deploy --env production --portfolio",
+    stages: ["BUILD", "TEST", "DEPLOY", "RELEASE"] as const,
+    statusLogs: [
+      {
+        en: "> Compiling static Next.js bundle...",
+        fr: "> Compilation du bundle statique Next.js...",
+      },
+      {
+        en: "> Running unit & layout checks...",
+        fr: "> Exécution des tests unitaires & layout...",
+      },
+      {
+        en: "> Rolling out to edge network...",
+        fr: "> Déploiement sur le réseau edge...",
+      },
+      {
+        en: "Deployment successful · Live",
+        fr: "Déploiement réussi · En ligne",
+      },
+    ],
+    skip: { en: "Skip", fr: "Passer" },
+  },
   skipToMain: {
     en: "Skip to content",
     fr: "Aller au contenu",
@@ -111,7 +134,7 @@ export const UI_COPY = {
     matrixText: "Youssef Fatimi | Cloud, DevOps & Software Engineering student",
     line1: "< DEVOPS &",
     line2: "CLOUD />",
-    yearBadge: "©2026",
+    yearBadge: "©2026/2027",
     terminalTag: "/DEVOPS, CLOUD & NETWORKING",
     portraitAria: {
       en: "Jump to biography",
@@ -132,24 +155,24 @@ export const UI_COPY = {
       fr: "Génie Logiciel & Data (IDL)",
     },
     leadBeforeStrong1: {
-      en: "Final-year engineering student at INSEA Rabat building ",
-      fr: "Élève-ingénieur en dernière année à l'INSEA Rabat, je conçois des ",
+      en: "I engineer ",
+      fr: "Je conçois des ",
     },
     leadStrong1: {
-      en: "automated cloud infrastructure & Linux observability",
-      fr: "infrastructures cloud automatisées & plateformes d'observabilité",
+      en: "cloud infrastructure & Linux observability",
+      fr: "infrastructures cloud & l'observabilité Linux",
     },
     leadMiddle: {
-      en: " alongside ",
+      en: " and build ",
       fr: " ainsi que des ",
     },
     leadStrong2: {
-      en: "event-driven FastAPI, Kafka & IaC systems",
-      fr: "systèmes événementiels FastAPI, Kafka & IaC",
+      en: "FastAPI, Kafka & IaC pipelines",
+      fr: "pipelines FastAPI, Kafka & IaC",
     },
     leadAfter: {
-      en: ", field-tested across two internships at Orange Maroc. Seeking a 4–6 month PFE internship starting Feb/Mar 2027.",
-      fr: ", éprouvés lors de deux stages chez Orange Maroc. À la recherche d'un stage PFE de 4 à 6 mois (début 2027).",
+      en: " with Docker, Terraform, and Python — seeking a 2027 PFE.",
+      fr: " avec Docker, Terraform et Python — stage PFE 2027.",
     },
     exploreCta: {
       en: "Explore projects",
@@ -186,8 +209,8 @@ export const UI_COPY = {
   contact: {
     heading: { en: "Let's talk.", fr: "Discutons." },
     subtitle: {
-      en: "Available for a 4–6 month PFE internship (Feb/Mar – Jul/Aug 2027, INSEA convention ready) across Casablanca, Rabat, or Hybrid/Remote.",
-      fr: "Disponible pour un stage PFE de 4 à 6 mois (Fév/Mars – Juil/Août 2027, convention INSEA prête) à Casablanca, Rabat ou en hybride.",
+      en: "Open to 4–6 month DevOps, Cloud & SRE PFE internships starting Feb/Mar 2027 (INSEA convention ready).",
+      fr: "Ouvert aux stages PFE DevOps, Cloud & SRE de 4 à 6 mois (début 2027, convention INSEA prête).",
     },
     copyEmailAria: { en: "Copy email address", fr: "Copier l'adresse email" },
     copiedMessage: {
@@ -195,7 +218,7 @@ export const UI_COPY = {
       fr: "youssef.ftaymi@gmail.com copié dans le presse-papiers.",
     },
     formNameLabel: { en: "Your name", fr: "Votre nom" },
-    formNamePlaceholder: { en: "Recruiter or Engineering Lead", fr: "Recruteur ou Lead Technique" },
+    formNamePlaceholder: { en: "What should I call you?", fr: "Votre nom complet" },
     formEmailLabel: { en: "Email address", fr: "Adresse email" },
     formEmailPlaceholder: { en: "you@company.com", fr: "vous@entreprise.com" },
     formMsgLabel: { en: "What do you have in mind?", fr: "Votre message ou sujet PFE" },
@@ -308,7 +331,7 @@ export const PROJECTS: ProjectItem[] = [
       en: "Hybrid VM Monitoring Platform",
       fr: "Plateforme Monitoring Multi-VM",
     },
-    stackSummary: "FastAPI · Prometheus · Kafka · PostgreSQL · Ansible",
+    stackSummary: "FastAPI · Prometheus · Kafka",
     ctaLabel: { en: "Read case study", fr: "Lire l'étude de cas" },
     repoUrl: "https://github.com/Yussf101/monitoring-platform",
     roleOrContext: {
@@ -442,7 +465,7 @@ export const PROJECTS: ProjectItem[] = [
       en: "Multi-VM Monitoring Stack",
       fr: "Stack Supervision Multi-VM",
     },
-    stackSummary: "Prometheus · Grafana · Node Exporter · Docker · Linux",
+    stackSummary: "Prometheus · Grafana · Docker",
     ctaLabel: { en: "View project", fr: "Voir le projet" },
     repoUrl: "https://github.com/Yussf101/Simple-Monitoring-Stack-with-Grafana",
     roleOrContext: {
@@ -515,10 +538,10 @@ export const PROJECTS: ProjectItem[] = [
     coverVariant: "warehouse",
     folderPreviewLines: ["STAR SCHEMA", "Python ETL · PostgreSQL"],
     title: {
-      en: "Telecom Sentiment Data Warehouse",
-      fr: "Data Warehouse Sentiment Télécom",
+      en: "Telecom Data Warehouse",
+      fr: "Data Warehouse Télécom",
     },
-    stackSummary: "Python · PostgreSQL · ETL · Star Schema · SQL",
+    stackSummary: "Python · PostgreSQL · ETL",
     ctaLabel: { en: "View project", fr: "Voir le projet" },
     repoUrl: "https://github.com/Yussf101",
     roleOrContext: {
@@ -590,7 +613,7 @@ export const PROJECTS: ProjectItem[] = [
       en: "Collaborative Sharing Platform",
       fr: "Plateforme Web Collaborative",
     },
-    stackSummary: "Java · Spring Boot · React · Angular · REST API",
+    stackSummary: "Spring Boot · React · REST",
     ctaLabel: { en: "View project", fr: "Voir le projet" },
     repoUrl: "https://github.com/Yussf101/Platforme-PartageVoisins",
     roleOrContext: {
@@ -622,13 +645,13 @@ export const TIMELINE_STOPS: TimelineStop[] = [
     isHighlighted: true,
     organization: "INSEA",
     role: {
-      en: "State Engineering Degree — Software & Data Engineering (IDL)",
-      fr: "Diplôme d'Ingénieur d'État — Génie Logiciel & Data (IDL)",
+      en: "Data & Software Engineering Student",
+      fr: "Élève-Ingénieur Génie Logiciel & Data",
     },
     location: { en: "Rabat, Morocco", fr: "Rabat, Maroc" },
     description: {
-      en: "Bac+5 curriculum focused on distributed architectures, cloud computing, DevOps automation, data engineering, and software design. Seeking 2027 PFE internship.",
-      fr: "Cursus Bac+5 axé sur les architectures distribuées, le Cloud, le DevOps, l'ingénierie des données et le génie logiciel. Recherche stage PFE 2027.",
+      en: "Pursuing an engineering degree in distributed systems, cloud computing, DevOps, and data engineering.",
+      fr: "Cycle ingénieur en architectures distribuées, Cloud, DevOps et ingénierie des données.",
     },
     stack: ["Cloud", "Distributed Systems", "Data Eng", "Software"],
   },
@@ -638,13 +661,13 @@ export const TIMELINE_STOPS: TimelineStop[] = [
     isHighlighted: true,
     organization: "Orange Maroc",
     role: {
-      en: "PFA Engineering Intern — Multi-VM Monitoring Platform (v2)",
-      fr: "Stage PFA — Plateforme de Monitoring Multi-VM (v2)",
+      en: "PFA Engineering Intern",
+      fr: "Stagiaire PFA DevOps",
     },
-    location: { en: "Operations Dept., Casablanca", fr: "Direction des Opérations, Casablanca" },
+    location: { en: "Casablanca, Morocco", fr: "Casablanca, Maroc" },
     description: {
-      en: "Engineered FastAPI Prometheus HTTP Service Discovery, Kafka + PostgreSQL streaming pipeline, Alertmanager Telegram bot, React admin UI, Ansible, and GitHub Actions CI/CD.",
-      fr: "Développement du service FastAPI HTTP SD pour Prometheus, pipeline Kafka + PostgreSQL, alertes Telegram, interface React, Ansible et CI/CD GitHub Actions.",
+      en: "Built Multi-VM Monitoring v2 with FastAPI HTTP SD, Kafka, PostgreSQL, Telegram alerts, Ansible, and CI/CD.",
+      fr: "Plateforme Monitoring Multi-VM v2 : FastAPI HTTP SD, Kafka, PostgreSQL, alertes Telegram, Ansible et CI/CD.",
     },
     stack: ["FastAPI", "Kafka", "PostgreSQL", "Ansible", "CI/CD"],
   },
@@ -654,13 +677,13 @@ export const TIMELINE_STOPS: TimelineStop[] = [
     isHighlighted: false,
     organization: "Orange Maroc",
     role: {
-      en: "Discovery Intern — VM System Monitoring Stack (v1)",
-      fr: "Stage de Découverte — Stack Supervision Système VMs (v1)",
+      en: "Discovery Intern",
+      fr: "Stage de Découverte",
     },
-    location: { en: "Operations Dept., Casablanca", fr: "Direction des Opérations, Casablanca" },
+    location: { en: "Casablanca, Morocco", fr: "Casablanca, Maroc" },
     description: {
-      en: "Built baseline containerized supervision stack using Prometheus, Grafana, and Node Exporter to track CPU, RAM, disk, and network health across Linux servers.",
-      fr: "Mise en place d'une première architecture conteneurisée avec Prometheus, Grafana et Node Exporter pour superviser CPU, RAM, disque et réseau sur serveurs Linux.",
+      en: "Deployed containerized Prometheus, Grafana, and Node Exporter supervision across Linux servers.",
+      fr: "Déploiement d'une stack conteneurisée Prometheus, Grafana et Node Exporter sur serveurs Linux.",
     },
     stack: ["Prometheus", "Grafana", "Node Exporter", "Docker"],
   },
@@ -668,15 +691,15 @@ export const TIMELINE_STOPS: TimelineStop[] = [
     id: "ibn-zohr",
     badgeText: { en: "2023 – 2024", fr: "2023 – 2024" },
     isHighlighted: false,
-    organization: "Faculté des Sciences Ibn Zohr",
+    organization: "Ibn Zohr Faculty of Sciences",
     role: {
-      en: "3rd-Year Studies in Mathematics & Computer Science (SMI)",
-      fr: "3ème Année Sciences Mathématiques & Informatique (SMI)",
+      en: "Math & CS Studies (L3 SMI)",
+      fr: "Licence Math & Info (L3 SMI)",
     },
     location: { en: "Agadir, Morocco", fr: "Agadir, Maroc" },
     description: {
-      en: "Strengthened foundations in algorithms, data structures, relational databases, and applied mathematics prior to joining INSEA.",
-      fr: "Consolidation des bases en algorithmique, structures de données, bases de données et mathématiques appliquées avant l'intégration de l'INSEA.",
+      en: "Core computer science foundations in algorithms, data structures, databases, and applied mathematics.",
+      fr: "Fondements en algorithmique, structures de données, bases de données et mathématiques appliquées.",
     },
     stack: ["Algorithms", "Data Structures", "SQL"],
   },
@@ -686,13 +709,13 @@ export const TIMELINE_STOPS: TimelineStop[] = [
     isHighlighted: false,
     organization: "CPGE Reda Slaoui",
     role: {
-      en: "Preparatory Classes — Mathematics & Physics (MP)",
-      fr: "Classes Préparatoires aux Grandes Écoles (MP)",
+      en: "Preparatory Classes (CPGE)",
+      fr: "Classes Préparatoires (CPGE)",
     },
     location: { en: "Agadir, Morocco", fr: "Agadir, Maroc" },
     description: {
-      en: "Intensive two-year scientific track developing analytical rigor, mathematical modeling, and structured problem-solving.",
-      fr: "Formation scientifique intensive de deux ans développant rigueur analytique, modélisation mathématique et résolution de problèmes complexes.",
+      en: "Mathematics and Physics (MP) intensive preparatory program.",
+      fr: "Filière intensive Mathématiques et Physique (MP).",
     },
     stack: ["Mathematics", "Physics", "Problem Solving"],
   },

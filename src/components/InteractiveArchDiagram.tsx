@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import type { DiagramBranch, LocalizedText } from "@/data/portfolio";
 
@@ -12,6 +13,7 @@ interface InteractiveArchDiagramProps {
 export function InteractiveArchDiagram({ title, branches }: InteractiveArchDiagramProps) {
   const { lang } = usePortfolio();
   const [selectedId, setSelectedId] = useState(branches[0].id);
+  const prefersReduced = useReducedMotion();
 
   const active = branches.find((b) => b.id === selectedId) ?? branches[0];
   const isLeft = active.activeBranch === "left";
@@ -25,12 +27,12 @@ export function InteractiveArchDiagram({ title, branches }: InteractiveArchDiagr
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--sc-ink-soft)" }}>
+        <p className="text-xs font-semibold uppercase tracking-wider m-0" style={{ color: "var(--sc-ink-soft)" }}>
           {title[lang]}
         </p>
 
         <div
-          className="inline-flex rounded-lg border p-0.5 gap-1"
+          className="inline-flex rounded-lg border p-0.5 gap-1 relative"
           style={{ borderColor: "var(--sc-hairline-strong)", backgroundColor: "var(--sc-canvas)" }}
           role="group"
           aria-label={title[lang]}
@@ -43,13 +45,25 @@ export function InteractiveArchDiagram({ title, branches }: InteractiveArchDiagr
                 type="button"
                 aria-pressed={pressed}
                 onClick={() => setSelectedId(branch.id)}
-                className="px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition"
+                className="relative px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-colors"
                 style={{
-                  backgroundColor: pressed ? "var(--sc-ink)" : "transparent",
                   color: pressed ? "var(--sc-canvas)" : "var(--sc-ink-soft)",
                 }}
               >
-                {branch.label[lang]}
+                {pressed && (
+                  <motion.span
+                    layoutId={`arch-pill-${title.en}`}
+                    transition={
+                      prefersReduced
+                        ? { duration: 0 }
+                        : { type: "spring", duration: 0.34, bounce: 0.15 }
+                    }
+                    className="absolute inset-0 rounded-md"
+                    style={{ backgroundColor: "var(--sc-ink)" }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{branch.label[lang]}</span>
               </button>
             );
           })}
@@ -99,8 +113,8 @@ export function InteractiveArchDiagram({ title, branches }: InteractiveArchDiagr
             opacity: isLeft ? 1 : 0.62,
           }}
         >
-          <p className="text-xs sm:text-sm font-semibold leading-snug">{active.leftNode.title}</p>
-          <p className="text-xs mt-1" style={{ color: "var(--sc-ink-soft)" }}>
+          <p className="text-xs sm:text-sm font-semibold leading-snug m-0">{active.leftNode.title}</p>
+          <p className="text-xs mt-1 m-0" style={{ color: "var(--sc-ink-soft)" }}>
             {active.leftNode.subtitle[lang]}
           </p>
         </div>
@@ -114,21 +128,28 @@ export function InteractiveArchDiagram({ title, branches }: InteractiveArchDiagr
             opacity: !isLeft ? 1 : 0.62,
           }}
         >
-          <p className="text-xs sm:text-sm font-semibold leading-snug">{active.rightNode.title}</p>
-          <p className="text-xs mt-1" style={{ color: "var(--sc-ink-soft)" }}>
+          <p className="text-xs sm:text-sm font-semibold leading-snug m-0">{active.rightNode.title}</p>
+          <p className="text-xs mt-1 m-0" style={{ color: "var(--sc-ink-soft)" }}>
             {active.rightNode.subtitle[lang]}
           </p>
         </div>
       </div>
 
       {/* Aria-live explanatory caption */}
-      <p
-        aria-live="polite"
-        className="text-xs sm:text-sm leading-relaxed pt-1"
-        style={{ color: "var(--sc-ink-soft)" }}
-      >
-        {active.caption[lang]}
-      </p>
+      <AnimatePresence mode="wait">
+        <motion.p
+          key={active.id}
+          aria-live="polite"
+          initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="text-xs sm:text-sm leading-relaxed pt-1 m-0"
+          style={{ color: "var(--sc-ink-soft)" }}
+        >
+          {active.caption[lang]}
+        </motion.p>
+      </AnimatePresence>
     </div>
   );
 }

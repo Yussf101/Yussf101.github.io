@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  buildJourneyRoadPath,
   buildMailtoHref,
   clamp,
   computePortraitFrame,
+  computeScrambleText,
   computeSectionProgress,
   damp,
   smoothstep,
@@ -112,4 +114,35 @@ test("portfolio content integrity (bilingual completeness, 3 skills, 4 projects,
     assert.ok(stop.role.en.length > 0 && stop.role.fr.length > 0);
     assert.ok(stop.description.en.length > 0 && stop.description.fr.length > 0);
   }
+});
+
+test("computeScrambleText preserves length, spaces, and final target", () => {
+  const target = "< DEVOPS &";
+  const start = computeScrambleText(target, 0, 1);
+  const mid = computeScrambleText(target, 0.5, 2);
+  const end = computeScrambleText(target, 1, 3);
+
+  assert.equal(start.length, target.length);
+  assert.equal(start[1], " ");
+  assert.equal(start[8], " ");
+  assert.equal(mid.slice(0, 5), target.slice(0, 5));
+  assert.equal(end, target);
+});
+
+test("buildJourneyRoadPath creates horizontal and vertical cubic Bezier curves", () => {
+  assert.equal(buildJourneyRoadPath([{ x: 10, y: 10 }]), "");
+
+  const horiz = buildJourneyRoadPath([
+    { x: 100, y: 20 },
+    { x: 300, y: 120 },
+    { x: 500, y: 40 },
+  ]);
+  assert.equal(horiz, "M 100 20 C 200 20, 200 120, 300 120 C 400 120, 400 40, 500 40");
+
+  const vert = buildJourneyRoadPath([
+    { x: 19, y: 19 },
+    { x: 19, y: 303 },
+    { x: 19, y: 511 },
+  ]);
+  assert.equal(vert, "M 19 19 C 47 161, -1 161, 19 303 C 47 407, -1 407, 19 511");
 });

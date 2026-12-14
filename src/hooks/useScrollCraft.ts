@@ -6,20 +6,18 @@ import { computeSectionProgress } from "@/lib/motionMath";
 export interface ScrollCraftState {
   wordmarkAngle: number;
   footerOverlapTucked: boolean;
-  timelineProgress: number;
 }
 
 /**
  * Single rAF scroll-choreography runtime:
  * - Publishes normalized --sc-p on [data-sc-section]
  * - Reveals [data-sc-cue] elements cleanly (earlier threshold on mobile)
- * - Drives wordmark rotation, timeline stroke progress, and footer anti-overlap tucking
+ * - Drives wordmark rotation and footer anti-overlap tucking
  */
 export function useScrollCraft(): ScrollCraftState {
   const [state, setState] = useState<ScrollCraftState>({
     wordmarkAngle: 0,
     footerOverlapTucked: false,
-    timelineProgress: 0,
   });
 
   useEffect(() => {
@@ -42,7 +40,7 @@ export function useScrollCraft(): ScrollCraftState {
         sec.style.setProperty("--sc-p", p.toFixed(4));
       });
 
-      // Reveal cues earlier on mobile (Fix #4) so sections stay crisp at 390x844
+      // Reveal cues earlier on mobile so sections stay crisp at 390x844
       const triggerLine = vw <= 768 ? vh * 0.94 : vh * 0.88;
       const cues = document.querySelectorAll<HTMLElement>("[data-sc-cue]");
       cues.forEach((cue) => {
@@ -52,18 +50,7 @@ export function useScrollCraft(): ScrollCraftState {
         }
       });
 
-      // Timeline stroke progress
-      let timelineProgress = 0;
-      const expEl = document.getElementById("experience");
-      if (expEl) {
-        const rect = expEl.getBoundingClientRect();
-        const start = vh * 0.82;
-        const end = vh * 0.18;
-        const raw = (start - rect.top) / Math.max(1, rect.height * 0.72 + (start - end));
-        timelineProgress = Math.min(1, Math.max(0, raw));
-      }
-
-      // Prevent floating navbar pill from overlapping footer top row (Fix #1)
+      // Prevent floating navbar pill from overlapping footer top row
       let footerOverlapTucked = false;
       const footerEl = document.querySelector<HTMLElement>(".site-footer");
       if (footerEl) {
@@ -74,7 +61,6 @@ export function useScrollCraft(): ScrollCraftState {
       setState({
         wordmarkAngle: -12 * docRatio,
         footerOverlapTucked,
-        timelineProgress,
       });
     };
 
