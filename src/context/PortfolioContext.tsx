@@ -11,8 +11,6 @@ interface PortfolioContextValue {
   lang: Language;
   setLang: (next: Language) => void;
   toggleLang: () => void;
-  navOpen: boolean;
-  setNavOpen: (open: boolean) => void;
 }
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
@@ -20,7 +18,6 @@ const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [lang, setLangState] = useState<Language>("en");
-  const [navOpen, setNavOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -74,7 +71,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <PortfolioContext.Provider
-      value={{ theme, toggleTheme, lang, setLang, toggleLang, navOpen, setNavOpen }}
+      value={{ theme, toggleTheme, lang, setLang, toggleLang }}
     >
       {children}
     </PortfolioContext.Provider>

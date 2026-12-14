@@ -225,6 +225,19 @@ export function InteractiveFooter() {
             className="absolute inset-0 w-full h-full pointer-events-none"
             style={{ zIndex: 3 }}
           />
+
+          <span
+            aria-hidden="true"
+            className={`footer-scene-hint${paused ? " is-paused" : ""}`}
+          >
+            {paused
+              ? lang === "fr"
+                ? "En pause · Cliquer pour reprendre"
+                : "Paused · Click to resume"
+              : lang === "fr"
+                ? "Cliquer pour mettre en pause"
+                : "Click to pause"}
+          </span>
         </button>
 
         <span id="footer-scene-desc" className="sr-only">

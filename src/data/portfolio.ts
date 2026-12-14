@@ -30,7 +30,7 @@ export interface ProjectItem {
   title: LocalizedText;
   stackSummary: string;
   ctaLabel: LocalizedText;
-  repoUrl: string;
+  repoUrl?: string;
   roleOrContext: LocalizedText;
   shortDescription: LocalizedText;
   caseStudy?: {
@@ -131,7 +131,7 @@ export const UI_COPY = {
     ],
   },
   hero: {
-    matrixText: "Youssef Fatimi | Cloud, DevOps & Software Engineering student",
+    matrixText: "Youssef Fatimi · Cloud · DevOps · SRE · Networking · INSEA",
     line1: "< DEVOPS &",
     line2: "CLOUD />",
     yearBadge: "©2026/2027",
@@ -199,6 +199,10 @@ export const UI_COPY = {
     closePanelLabel: { en: "Close project details", fr: "Fermer les détails du projet" },
     repoButtonLabel: { en: "Project repository", fr: "Dépôt du projet" },
     sourceButtonLabel: { en: "Source", fr: "Code source" },
+    privateRepoLabel: {
+      en: "Private repo · Architecture walkthrough",
+      fr: "Dépôt privé · Vue d'architecture",
+    },
   },
   experience: {
     headingLine1: { en: "Experience", fr: "Parcours" },
@@ -209,8 +213,8 @@ export const UI_COPY = {
   contact: {
     heading: { en: "Let's talk.", fr: "Discutons." },
     subtitle: {
-      en: "Open to 4–6 month DevOps, Cloud & SRE PFE internships starting Feb/Mar 2027 (INSEA convention ready).",
-      fr: "Ouvert aux stages PFE DevOps, Cloud & Networking de 4 à 6 mois (début 2027, convention INSEA prête).",
+      en: "Open to 4–6 month DevOps, Cloud, SRE & Networking PFE internships starting 2027 (INSEA convention ready).",
+      fr: "Ouvert aux stages PFE DevOps, Cloud, SRE & Networking de 4 à 6 mois (début 2027, convention INSEA prête).",
     },
     copyEmailAria: { en: "Copy email address", fr: "Copier l'adresse email" },
     copiedMessage: {
@@ -248,21 +252,21 @@ export const UI_COPY = {
     },
     exploreTitle: { en: "Explore", fr: "Explorer" },
     touchTitle: { en: "Get in touch", fr: "Contact" },
-    copyright: "© 2026 Youssef FATIMI · INSEA Rabat",
+    copyright: "© 2026/2027 Youssef FATIMI · INSEA Rabat",
     finaleHeading: { en: "See you around.", fr: "À bientôt." },
     backToTop: { en: "Back to top", fr: "Haut de page" },
     thanks: { en: "Thanks for stopping by.", fr: "Merci de votre visite." },
     scenePauseLabel: {
-      en: "YOUSSEF. Pause network stream animation",
-      fr: "YOUSSEF. Mettre en pause l'animation réseau",
+      en: "YOUSSEF. Pause GitOps pipeline animation",
+      fr: "YOUSSEF. Mettre en pause l'animation GitOps",
     },
     sceneResumeLabel: {
-      en: "YOUSSEF. Resume network stream animation",
-      fr: "YOUSSEF. Reprendre l'animation réseau",
+      en: "YOUSSEF. Resume GitOps pipeline animation",
+      fr: "YOUSSEF. Reprendre l'animation GitOps",
     },
     sceneDescription: {
-      en: "Interactive minimalist telemetry & pedestrian depth canvas behind YOUSSEF.",
-      fr: "Scène interactive minimaliste en profondeur autour de YOUSSEF.",
+      en: "Interactive minimalist GitOps CI/CD pipeline canvas (LINT, TEST, BUILD, Release) behind YOUSSEF.",
+      fr: "Scène interactive minimaliste de pipeline GitOps CI/CD (LINT, TEST, BUILD, Release) autour de YOUSSEF.",
     },
   },
 } as const;
@@ -548,7 +552,6 @@ export const PROJECTS: ProjectItem[] = [
     },
     stackSummary: "Python · PostgreSQL · ETL",
     ctaLabel: { en: "View project", fr: "Voir le projet" },
-    repoUrl: "https://github.com/Yussf101",
     roleOrContext: {
       en: "INSEA Data Engineering Project",
       fr: "Projet Ingénierie des Données — INSEA",

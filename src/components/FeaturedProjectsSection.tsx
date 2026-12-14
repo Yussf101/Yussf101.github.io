@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, FileText, X } from "lucide-react";
+import { ArrowUpRight, FileText, Lock, X } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, PROJECTS, UI_COPY, type ProjectItem } from "@/data/portfolio";
 import { BrandText } from "./BrandText";
@@ -49,7 +49,7 @@ function ProjectDetailsBody({
               className="text-[clamp(18px,1.7vw,23px)] leading-[1.5] tracking-[-0.02em] m-0"
               style={{ color: "var(--sc-ink)" }}
             >
-              {project.caseStudy.summary[lang]}
+              <BrandText text={project.caseStudy.summary[lang]} />
             </p>
 
             <dl className="divide-y border-y" style={{ borderColor: "var(--line)" }}>
@@ -66,18 +66,28 @@ function ProjectDetailsBody({
             </dl>
 
             <div className="flex flex-wrap gap-3">
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="wave-target inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] text-sm font-semibold"
-                style={{ backgroundColor: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
-              >
-                <span>{UI_COPY.projects.repoButtonLabel[lang]}</span>
-                <WaveIcon size={16}>
-                  <ArrowUpRight size={16} />
-                </WaveIcon>
-              </a>
+              {project.repoUrl ? (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="wave-target inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] text-sm font-semibold"
+                  style={{ backgroundColor: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
+                >
+                  <span>{UI_COPY.projects.repoButtonLabel[lang]}</span>
+                  <WaveIcon size={16}>
+                    <ArrowUpRight size={16} />
+                  </WaveIcon>
+                </a>
+              ) : (
+                <span
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] text-sm font-medium border"
+                  style={{ borderColor: "var(--sc-hairline-strong)", color: "var(--sc-ink-soft)" }}
+                >
+                  <Lock size={14} aria-hidden="true" />
+                  <span>{UI_COPY.projects.privateRepoLabel[lang]}</span>
+                </span>
+              )}
             </div>
           </div>
 
@@ -131,33 +141,42 @@ function ProjectDetailsBody({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5">
-            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="block">
+            {project.repoUrl ? (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.title[lang]} — ${UI_COPY.projects.sourceButtonLabel[lang]}`}
+                className="block rounded-xl transition hover:opacity-90"
+              >
+                <ProjectCoverArtwork variant={project.coverVariant} />
+              </a>
+            ) : (
               <ProjectCoverArtwork variant={project.coverVariant} />
-            </a>
+            )}
           </div>
 
           <div className="lg:col-span-7 space-y-5">
             <p className="text-base sm:text-lg leading-relaxed m-0" style={{ color: "var(--sc-ink-soft)" }}>
-              {project.shortDescription[lang]}
+              <BrandText text={project.shortDescription[lang]} />
             </p>
 
-            <details
-              open
+            <div
               className="rounded-xl border p-4"
               style={{ borderColor: "var(--sc-hairline-strong)", backgroundColor: "var(--sc-surface)" }}
             >
-              <summary className="cursor-pointer font-semibold text-sm sm:text-base list-none flex items-center justify-between">
+              <div className="font-semibold text-sm sm:text-base flex flex-wrap items-center justify-between gap-2">
                 <span>{project.detailsToggleLabel[lang]}</span>
-                <span className="text-xs" style={{ color: "var(--sc-ink-soft)" }}>
+                <span className="text-xs font-normal" style={{ color: "var(--sc-ink-soft)" }}>
                   {project.stackSummary}
                 </span>
-              </summary>
+              </div>
               <ul className="mt-4 space-y-2 text-sm list-none p-0 m-0" style={{ color: "var(--sc-ink-soft)" }}>
                 {project.highlights.map((h) => (
                   <li key={h.en}>• {h[lang]}</li>
                 ))}
               </ul>
-            </details>
+            </div>
 
             {project.diagram && (
               <InteractiveArchDiagram
@@ -167,18 +186,28 @@ function ProjectDetailsBody({
             )}
 
             <div className="flex flex-wrap gap-3 pt-1">
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="wave-target inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] text-sm font-semibold"
-                style={{ backgroundColor: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
-              >
-                <span>{UI_COPY.projects.sourceButtonLabel[lang]}</span>
-                <WaveIcon size={16}>
-                  <ArrowUpRight size={16} />
-                </WaveIcon>
-              </a>
+              {project.repoUrl ? (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="wave-target inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] text-sm font-semibold"
+                  style={{ backgroundColor: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
+                >
+                  <span>{UI_COPY.projects.sourceButtonLabel[lang]}</span>
+                  <WaveIcon size={16}>
+                    <ArrowUpRight size={16} />
+                  </WaveIcon>
+                </a>
+              ) : (
+                <span
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] text-sm font-medium border"
+                  style={{ borderColor: "var(--sc-hairline-strong)", color: "var(--sc-ink-soft)" }}
+                >
+                  <Lock size={14} aria-hidden="true" />
+                  <span>{UI_COPY.projects.privateRepoLabel[lang]}</span>
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -190,20 +219,51 @@ function ProjectDetailsBody({
 export function FeaturedProjectsSection() {
   const { lang } = usePortfolio();
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [isDesktop, setIsDesktop] = useState(true);
   const desktopPanelRef = useRef<HTMLDivElement | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const prefersReduced = useReducedMotion();
 
   const activeProject = PROJECTS.find((p) => p.id === activeId) ?? null;
 
+  const closeProject = () => {
+    setActiveId(null);
+    window.requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus({ preventScroll: true });
+    });
+  };
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   useEffect(() => {
     if (!activeId) return;
-    if (window.innerWidth >= 701 && desktopPanelRef.current) {
-      desktopPanelRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      desktopPanelRef.current.focus({ preventScroll: true });
+    const panelEl = isDesktop
+      ? desktopPanelRef.current
+      : document.getElementById(`panel-${activeId}-mobile`);
+    if (panelEl) {
+      panelEl.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "nearest" });
+      panelEl.focus({ preventScroll: true });
     }
-  }, [activeId]);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveId(null);
+        window.requestAnimationFrame(() => {
+          lastTriggerRef.current?.focus({ preventScroll: true });
+        });
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeId, isDesktop, prefersReduced]);
 
-  const toggleProject = (id: string) => {
+  const toggleProject = (id: string, trigger?: HTMLButtonElement | null) => {
+    if (trigger) lastTriggerRef.current = trigger;
     setActiveId((prev) => (prev === id ? null : id));
   };
 
@@ -265,8 +325,8 @@ export function FeaturedProjectsSection() {
               <button
                 type="button"
                 aria-expanded={isOpen}
-                aria-controls="project-details-panel"
-                onClick={() => toggleProject(project.id)}
+                aria-controls={isOpen ? (isDesktop ? "project-details-panel" : `panel-${project.id}-mobile`) : undefined}
+                onClick={(e) => toggleProject(project.id, e.currentTarget)}
                 onPointerMove={handlePointerMove}
                 onPointerLeave={handlePointerLeave}
                 className="project-folder"
@@ -313,11 +373,12 @@ export function FeaturedProjectsSection() {
                 <span className="truncate">{project.stackSummary}</span>
                 <button
                   type="button"
-                  onClick={() => toggleProject(project.id)}
+                  aria-expanded={isOpen}
+                  onClick={(e) => toggleProject(project.id, e.currentTarget)}
                   className="folder-caption-action shrink-0 transition hover:opacity-70"
                 >
-                  <span>{project.ctaLabel[lang]}</span>
-                  <ArrowUpRight size={14} />
+                  <span>{isOpen ? (lang === "fr" ? "Fermer" : "Close") : project.ctaLabel[lang]}</span>
+                  {isOpen ? <X size={14} /> : <ArrowUpRight size={14} />}
                 </button>
               </div>
 
@@ -326,13 +387,14 @@ export function FeaturedProjectsSection() {
                 {isOpen && (
                   <motion.div
                     id={`panel-${project.id}-mobile`}
+                    tabIndex={-1}
                     initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     className="md:hidden project-details-panel !mt-2 !pt-5"
                   >
-                    <ProjectDetailsBody project={project} onClose={() => setActiveId(null)} />
+                    <ProjectDetailsBody project={project} onClose={closeProject} />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -355,7 +417,7 @@ export function FeaturedProjectsSection() {
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
             className="hidden md:block project-details-panel outline-none"
           >
-            <ProjectDetailsBody project={activeProject} onClose={() => setActiveId(null)} />
+            <ProjectDetailsBody project={activeProject} onClose={closeProject} />
           </motion.div>
         )}
       </AnimatePresence>

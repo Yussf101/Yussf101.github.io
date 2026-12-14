@@ -11,3 +11,7 @@ next-env.d.ts
 .env*.local
 .DS_Store
 Thumbs.db
+
+# Local review/audit artifacts
+.impeccable/
+.playwright-mcp/

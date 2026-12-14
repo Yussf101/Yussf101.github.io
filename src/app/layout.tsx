@@ -25,7 +25,7 @@ const THEME_INIT_SCRIPT = `
   try {
     var t = localStorage.getItem('portfolio-theme');
     if (t !== 'dark' && t !== 'light') {
-      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      t = 'light';
     }
     document.documentElement.dataset.theme = t;
     var l = localStorage.getItem('portfolio-lang');

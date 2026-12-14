@@ -13,8 +13,8 @@
   - Custom lightweight **ScrollCraft** `requestAnimationFrame` hook publishing normalized section progress `--sc-p ∈ [0, 1]` and driving `[data-sc-cue]` reveals.
   - Dedicated **3D Portrait Flip** `requestAnimationFrame` + `ResizeObserver` controller with exponential damping.
   - **Hero WebGL Fragment Shader** background canvas (repeating text-matrix atlas with FBM cloud drift + pointer ripples).
-  - **Dual-Layer 2D `<canvas>` Footer Scene** (with `{ willReadFrequently: true }` if pixel reads are ever used) wrapped in an interactive pause/resume `<button>`.
-  - Native HTML `<dialog>` (top-layer modal navigation) and `<details>` (accessible collapsible project disclosures).
+  - **Dual-Layer 2D `<canvas>` Footer Scene (`GitOps Pipe`)** wrapped in an interactive pause/resume `<button>` with a subtle hover/focus/paused status hint.
+  - **Dual-Island Floating Navbar** (left pill: wordmark + 5 section links + `CV`; right island: `EN/FR` + `Light/Dark` toggles; collapses to a single mobile bar + dropdown tray at `<= 860px`).
   - Full `prefers-reduced-motion: reduce` support across every animation loop and CSS transition.
 - **Bilingual EN / FR System:**
   - Live `EN` / `FR` toggle stored in React state + `localStorage['portfolio-lang']`.
@@ -37,7 +37,7 @@
 
 | Role / Element | Selector | Font Size | Weight | Line Height | Letter Spacing |
 | :--- | :--- | :--- | :---: | :---: | :---: |
-| **Hero Display H1** | `.hero-display-title` | `min(13vw, 24svh, 184px)` | `900` | `0.9` | `-0.035em` |
+| **Hero Display H1** | `.hero-display-title` | `min(13vw, 24svh, 184px)` | `700` | `0.9` | `-0.035em` |
 | **Bio Display H2** | `.bio-introduction h2` | `clamp(64px, 6.6vw, 96px)` | `700` | `0.98` | `-0.04em` |
 | **Section H2** | `h2` (`#skills`, `#projects`, `#experience`, `#contact`) | `clamp(44px, 5.3vw, 76px)` | `600` | `1.0` | `-0.02em` |
 | **Skills Column H3** | `.skills-specimen h3` | `clamp(28px, 2.7vw, 38px)` | `600` | `1.12` | `-0.035em` |
@@ -45,14 +45,14 @@
 | **Case Study Summary** | `.case-study-summary` | `clamp(18px, 1.7vw, 23px)` | `400` | `1.5` | `-0.02em` |
 | **Case Study H4 / H5** | `.case-study-section h4` / `.case-study-delivery h5` | `23px` / `16px` | `600` | `1.2` / `1.4` | `-0.02em` / inherit |
 | **Body Default** | `body` | `16px` | `400` | `1.6` | `-0.015em` |
-| **Navbar Wordmark** | `a.wordmark` | `22px` | `650` | `1.6` | `-0.04em` |
+| **Navbar Wordmark** | `a.wordmark` | `21px` | `700` | `1.4` | `-0.04em` |
 | **Nav Modal Primary** | `.nav-menu-primary a` | `clamp(60px, 9svh, 88px)` | `500` | `1.15` | `-0.04em` |
 | **Nav Modal Secondary** | `.nav-menu-secondary a` | `17px` | `400` | `1.6` | `-0.015em` |
 | **Primary CTA** | `.bio-projects` | `16px` | `600` | `1.6` | `-0.025em` |
 | **Form Submit** | `button.draft-button` | `15px` | `600` | `1.6` | `-0.015em` |
 | **Form Inputs** | `.contact-form input, textarea` | `17px` | `400` | `1.5` | `-0.015em` |
 | **Footer Finale Heading** | `.footer-finale-heading p` | `clamp(26px, 3vw, 42px)` | `500` | `1.15` | `-0.03em` |
-| **Footer Watermark (`YOUSSEF.`)** | `.footer-crowd-name` | `clamp(72px, 18.5vw, 310px)` (mobile `21vw`) | `800` | `1.0` | `-0.04em` |
+| **Footer Watermark (`YOUSSEF.`)** | `.footer-crowd-name` | `clamp(72px, 18.5vw, 310px)` (mobile `20vw`) | `700` | `1.0` | `-0.04em` |
 | **Footer Small / Top Link** | `.footer-scene-bottom small` / `>a` | `12px` (readable min >= `12px`) | `400` | — | — |
 
 ### 2.2 Color Palette (`[data-theme="light"]` & `[data-theme="dark"]`)
@@ -71,7 +71,9 @@ Theme state is controlled via `document.documentElement.dataset.theme` (`"light"
 | `--sc-accent-ink` | `#f8f7f4` | `#171716` | Text on inverted solid buttons/badges |
 | `--sc-hairline` | `color-mix(in oklab, var(--sc-ink) 12%, transparent)` | auto-adapts | Subtle hairline borders |
 | `--sc-hairline-strong` | `color-mix(in oklab, var(--sc-ink) 22%, transparent)` | auto-adapts | Stronger hairline borders |
-| `--image-shadow` | `0 16px 40px -22px #14141430` | inherited | Portrait / card elevation |
+| `--brand-insea` | `#0d633b` (`rgba(13,99,59,0.10)` soft) | `#34d389` | Scoped `INSEA` word highlights (WCAG AA ≥4.5:1) |
+| `--brand-orange` | `#ad4200` (`rgba(173,66,0,0.10)` soft) | `#ff851a` | Scoped `Orange Maroc` / `Orange` word highlights (WCAG AA ≥4.5:1) |
+| `--sc-error` | `#b91c1c` | `#f87171` | Contact form validation errors (separate from `--brand-orange`) |
 
 **Intentional Fixed-Contrast Chrome:**
 - **Floating Navbar Pill:** `#141414` background, `#f8f7f4` text (subtle hairline border in dark mode); menu button `#f8f7f4` fill with `#141414` ellipsis ink.
@@ -112,18 +114,10 @@ Theme state is controlled via `document.documentElement.dataset.theme` (`"light"
 
 ## 4. Section-by-Section Content Mapping (Youssef FATIMI — Bilingual EN/FR)
 
-### 4.1 Floating Pill Header & Blurred `<dialog>` Navigation Modal
-- **Floating Pill (`top: 30px`, centered, `width: min(360px, calc(100% - 32px))`, `height: 60px`, `border-radius: 9999px`):**
-  - Left: `"Youssef"` scroll-rotating wordmark (`22px`, `650`).
-  - Right controls:
-    1. Compact `EN / FR` toggle button (high-contrast pill text inside navbar).
-    2. Theme toggle (`32×40px`, Moon/Sun SVG with wave-icon hover slide).
-    3. Menu trigger (`44×36px`, `#f8f7f4` fill, `#141414` ellipsis dots, `border-radius: 8px`).
-- **Blurred `<dialog>` Nav Modal:**
-  - Right-anchored white `#fafafa` card (`width: min(680px, 100vw - 48px)`, `height: min(900px, 100dvh - 48px)`, `border-radius: 24px`).
-  - **Primary Links:** `Projects` / `Projets`, `About` / `À propos`, `Contact` (char-split animation).
-  - **Secondary Links:** `Skills` / `Compétences`, `Experience` / `Parcours`, `Download CV (PDF)` / `Télécharger CV (PDF)`, `LinkedIn`, `GitHub`.
-  - **Modal Footer:** `youssef.ftaymi@gmail.com` + circular `#111` GitHub & LinkedIn buttons.
+### 4.1 Dual-Island Floating Navbar & Mobile Dropdown Tray
+- **Left Island (`.header-pill-nav`):** `"Youssef"` scroll-rotating wordmark + 5 inline section links (`About`, `Skills`, `Projects`, `Experience`, `Contact` with active scroll highlight) + white `CV` download pill.
+- **Right Island (`.header-pill-utility`, desktop only):** `EN / FR` toggle + `Light / Dark` theme toggle.
+- **Mobile (`<= 860px`):** Collapses to a single bar with `>=44×44px` touch targets (`EN/FR`, Theme, Hamburger) opening an inline dropdown tray (links, CV download, LinkedIn, GitHub) with `Escape` focus-return and outside-click dismiss.
 
 ### 4.2 Section 1 — Hero + 3D Portrait + Biography (`#about`)
 - **WebGL Text-Matrix Background:** Repeating grid of `"Youssef Fatimi | Data & Software Engineering student"`.
@@ -150,12 +144,12 @@ Theme state is controlled via `document.documentElement.dataset.theme` (`"light"
 1. **`monitoring-platform-v2`** — *Hybrid Multi-VM Observability Platform* (Orange Maroc PFA)
    - Full sticky-left / narrative-right editorial case study (`Discovery`, `Ingestion`, `Alerting`, `Delivery`) + interactive 2-branch SVG architecture toggle (`Target Discovery & Kafka` vs `Alerting & CI/CD`).
    - Stack: `FastAPI · Prometheus HTTP SD · Kafka · PostgreSQL · Ansible · GitHub Actions`
-2. **`Azure Cloud-Native IaC`** — *Terraform Multi-VM & VNet Security Stack*
-   - Original custom SVG cover + `<details>` (`Inside the infrastructure`) + interactive 2-branch architecture toggle (`Terraform VNet & NSG` vs `Docker & Observability Stack`).
-   - Stack: `Terraform · Microsoft Azure · VNet / NSG · Docker · Linux`
-3. **`Telecom Sentiment Data Warehouse`** — *Customer Review ETL & Star-Schema Analytics*
-   - Original custom SVG cover + `<details>` (`Project details`) + interactive 2-branch toggle (`Python ETL Ingestion` vs `Star Schema & SQL Marts`).
-   - Stack: `Python · PostgreSQL · ETL · Star Schema · SQL`
+2. **`multi-vm-monitoring-v1`** — *Multi-VM Monitoring Stack* (Orange Maroc Discovery Internship)
+   - Custom SVG cover + static highlights card + interactive 2-branch architecture toggle (`Containerized Exporters` vs `Prometheus & Grafana`).
+   - Stack: `Docker · Prometheus · Grafana · Node Exporter · Linux`
+3. **`telecom-data-warehouse`** — *Telecom Data Warehouse* (INSEA)
+   - Custom SVG cover + static highlights card + interactive 2-branch toggle (`Python ETL Ingestion` vs `Star Schema & SQL Marts`) + honest `"Private repo · Architecture walkthrough"` state.
+   - Stack: `Python · PostgreSQL · ETL`
 4. **`Collaborative Web Platform`** — *Decoupled Item-Sharing Academic Capstone*
    - Original dark-mode SVG cover + `<details>` (`Project details`) covering REST architecture & layered Spring Boot + React/Angular decoupling.
    - Stack: `Java · Spring Boot · React · Angular · REST API`
@@ -171,10 +165,10 @@ Theme state is controlled via `document.documentElement.dataset.theme` (`"light"
 - Left: `"Let's talk."` / `"Discutons."`, PFE availability (`4–6 months starting Feb/Mar 2027 · INSEA convention ready`), `youssef.ftaymi@gmail.com ↗` + `44×44px` wave-icon Copy Email button (`aria-live="polite"`), `LinkedIn ↗`, `GitHub ↗`.
 - Right: Underline-only form (`Your name`, `Email address`, `What do you have in mind?`) + `Create email draft ↗` button composing a safe JS `mailto:` URI (never `action="mailto:..."`).
 
-### 4.7 Section 6 — Interactive Footer (`YOUSSEF.`)
-- Top `#000` grid: Brand (`Youssef.` + role), `Explore` nav links, `Get in touch` (`youssef.ftaymi@gmail.com`, `© 2026 Youssef FATIMI`).
+### 4.7 Section 6 — Interactive Footer (`YOUSSEF.` GitOps Pipe)
+- Compact `#000` grid (`~281px`): Brand (`Youssef.` + role), `Explore` nav links, `Get in touch` (`youssef.ftaymi@gmail.com`, `© 2026/2027 Youssef FATIMI · INSEA Rabat`).
 - Finale heading (`See you around.` / `À bientôt.` + `Back to top ↑`).
-- `#ffffff` full-bleed interactive `<button>` canvas stage with `#ececec` giant `"YOUSSEF."` watermark, original procedural 2D back/front canvas depth layers (monochrome minimalist silhouettes/packets passing behind & in front of a centered editorial figure), clickable to pause/resume (`aria-pressed`).
+- `#ffffff` full-bleed interactive `<button>` canvas stage with `#ececec` giant `"YOUSSEF."` watermark and permanent dual-layer **`GitOps Pipe`** (`Push -> LINT / TEST / BUILD -> Release Tag -> Cluster Rollout`) animation, clickable to pause/resume (`aria-pressed`) with a subtle hover/focus/paused corner status hint.
 
 ---
 

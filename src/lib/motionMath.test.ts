@@ -133,7 +133,9 @@ test("portfolio content integrity (bilingual completeness, 3 skills, 4 projects,
   for (const project of PROJECTS) {
     assert.ok(project.title.en.length > 0 && project.title.fr.length > 0);
     assert.ok(project.shortDescription.en.length > 0 && project.shortDescription.fr.length > 0);
-    assert.ok(project.repoUrl.startsWith("https://github.com/Yussf101"));
+    if (project.repoUrl) {
+      assert.ok(project.repoUrl.startsWith("https://github.com/Yussf101/"));
+    }
   }
 
   for (const stop of TIMELINE_STOPS) {
@@ -170,7 +172,7 @@ test("buildJourneyRoadPath creates horizontal and vertical cubic Bezier curves",
     { x: 19, y: 303 },
     { x: 19, y: 511 },
   ]);
-  assert.equal(vert, "M 19 19 C 47 161, -1 161, 19 303 C 47 407, -1 407, 19 511");
+  assert.equal(vert, "M 19 19 C 33 161, 5 161, 19 303 C 33 407, 5 407, 19 511");
 });
 
 test("createGitOpsFooterRenderer exposes a valid draw loop", () => {
@@ -178,17 +180,16 @@ test("createGitOpsFooterRenderer exposes a valid draw loop", () => {
   assert.equal(typeof renderer.draw, "function");
 });
 
-test("splitBrandSegments highlights INSEA in green and Orange in orange", () => {
+test("splitBrandSegments highlights INSEA in green and Orange Maroc / Orange in orange", () => {
   assert.deepEqual(splitBrandSegments("INSEA"), [{ text: "INSEA", brand: "insea" }]);
   assert.deepEqual(splitBrandSegments("Orange Maroc"), [
-    { text: "Orange", brand: "orange" },
-    { text: " Maroc", brand: null },
+    { text: "Orange Maroc", brand: "orange" },
   ]);
   assert.deepEqual(
     splitBrandSegments("Orange Maroc internships & INSEA path"),
     [
-      { text: "Orange", brand: "orange" },
-      { text: " Maroc internships & ", brand: null },
+      { text: "Orange Maroc", brand: "orange" },
+      { text: " internships & ", brand: null },
       { text: "INSEA", brand: "insea" },
       { text: " path", brand: null },
     ]

@@ -19,41 +19,8 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
   const heroPortraitRef = useRef<HTMLAnchorElement | null>(null);
   const bioPortraitRef = useRef<HTMLElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const caretRef = useRef<HTMLSpanElement | null>(null);
 
   const [motionActive, setMotionActive] = useState(false);
-
-  // Blinking terminal caret gated by IntersectionObserver + visibilitychange + reduced motion
-  useEffect(() => {
-    const caret = caretRef.current;
-    if (!caret) return;
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      caret.dataset.running = "false";
-      return;
-    }
-
-    let inViewport = true;
-    const syncCaret = () => {
-      caret.dataset.running = inViewport && !document.hidden ? "true" : "false";
-    };
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        inViewport = entries[0]?.isIntersecting ?? false;
-        syncCaret();
-      },
-      { threshold: 0.1 }
-    );
-    obs.observe(caret);
-    document.addEventListener("visibilitychange", syncCaret);
-    syncCaret();
-
-    return () => {
-      obs.disconnect();
-      document.removeEventListener("visibilitychange", syncCaret);
-    };
-  }, []);
 
   // 3D Portrait Journey: Hero (B&W 9px) -> Biography (Color 16px) with exponential rAF damping
   useEffect(() => {
@@ -171,7 +138,7 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
   return (
     <section id="about" data-sc-section className="relative">
       {/* 1a. Hero Stage */}
-      <div id="top" className="hero-wrap">
+      <div id="top" tabIndex={-1} className="hero-wrap outline-none">
         <HeroWebGLBackground />
 
         <h1 className="hero-display-title">
@@ -190,7 +157,7 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
           aria-label={UI_COPY.hero.portraitAria[lang]}
         >
           <img
-            src="/portrait-placeholder.svg"
+            src="/portrait.jpeg"
             alt={`${CANDIDATE.fullName} monochrome portrait`}
             className="w-full h-full object-cover grayscale"
           />
@@ -201,7 +168,6 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
           <span className="hero-focus">
             {"{{ "}
             {UI_COPY.hero.terminalTag}
-            <span ref={caretRef} className="terminal-caret" data-running="true" aria-hidden="true" />
             {" }}"}
           </span>
         </div>
@@ -216,14 +182,14 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
         <div ref={cardRef} className="portrait-card" style={{ opacity: 0 }}>
           <div className="portrait-face portrait-face-front">
             <img
-              src="/portrait-placeholder.svg"
-              alt=""
-              className="w-full h-full object-cover"
+              src="/portrait.jpeg"
+              alt={`${CANDIDATE.fullName} monochrome portrait`}
+              className="w-full h-full object-cover grayscale"
             />
           </div>
           <div className="portrait-face portrait-face-back">
             <img
-              src="/portrait-placeholder-color.svg"
+              src="/portrait.jpeg"
               alt=""
               className="w-full h-full object-cover"
             />
@@ -254,7 +220,7 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
 
           <figure ref={bioPortraitRef} className="bio-portrait-target">
             <img
-              src="/portrait-placeholder-color.svg"
+              src="/portrait.jpeg"
               alt={`${CANDIDATE.fullName} portrait`}
               className="w-full h-full object-cover"
             />

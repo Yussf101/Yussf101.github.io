@@ -19,6 +19,7 @@ export function DeployIntro({ active, onComplete }: DeployIntroProps) {
   const prefersReduced = useReducedMotion();
   const [progress, setProgress] = useState(0);
   const completedRef = useRef(false);
+  const skipBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!active) {
@@ -32,11 +33,23 @@ export function DeployIntro({ active, onComplete }: DeployIntroProps) {
       return;
     }
 
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     completedRef.current = false;
     setProgress(0);
+    skipBtnRef.current?.focus({ preventScroll: true });
     const start = performance.now();
     let rafId = 0;
     let holdTimer: number | undefined;
+
+    const finish = () => {
+      if (completedRef.current) return;
+      completedRef.current = true;
+      onComplete();
+      window.requestAnimationFrame(() => {
+        document.getElementById("top")?.focus({ preventScroll: true });
+      });
+    };
 
     const step = (now: number) => {
       const elapsed = now - start;
@@ -46,28 +59,29 @@ export function DeployIntro({ active, onComplete }: DeployIntroProps) {
       if (p < 1) {
         rafId = window.requestAnimationFrame(step);
       } else if (!completedRef.current) {
-        completedRef.current = true;
-        holdTimer = window.setTimeout(() => {
-          onComplete();
-        }, HOLD_AT_100_MS);
+        holdTimer = window.setTimeout(finish, HOLD_AT_100_MS);
       }
     };
 
     rafId = window.requestAnimationFrame(step);
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        skipBtnRef.current?.focus();
+        return;
+      }
+      if (e.key === "Escape" || e.key === "Enter") {
+        e.preventDefault();
         window.cancelAnimationFrame(rafId);
         if (holdTimer) window.clearTimeout(holdTimer);
-        if (!completedRef.current) {
-          completedRef.current = true;
-          onComplete();
-        }
+        finish();
       }
     };
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
+      document.body.style.overflow = prevOverflow;
       window.cancelAnimationFrame(rafId);
       if (holdTimer) window.clearTimeout(holdTimer);
       window.removeEventListener("keydown", onKeyDown);
@@ -86,7 +100,7 @@ export function DeployIntro({ active, onComplete }: DeployIntroProps) {
           key="deploy-intro"
           role="dialog"
           aria-modal="true"
-          aria-label="Deployment sequence"
+          aria-label={lang === "fr" ? "Séquence de déploiement" : "Deployment sequence"}
           initial={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -16 }}
           transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
@@ -101,6 +115,7 @@ export function DeployIntro({ active, onComplete }: DeployIntroProps) {
           {/* Top-right Skip action */}
           <div className="flex justify-end">
             <button
+              ref={skipBtnRef}
               type="button"
               onClick={onComplete}
               className="px-3.5 py-1.5 rounded-full border text-xs font-semibold cursor-pointer transition hover:opacity-75"
@@ -115,7 +130,7 @@ export function DeployIntro({ active, onComplete }: DeployIntroProps) {
 
           {/* Center CI/CD Stepper */}
           <div className="w-full max-w-[660px] mx-auto space-y-8">
-            <p className="text-sm sm:text-base font-medium tracking-[-0.015em] m-0 break-words">
+            <p className="text-xs sm:text-base font-medium tracking-[-0.015em] m-0 whitespace-nowrap overflow-x-auto pb-1">
               <span style={{ color: "var(--sc-ink)" }} className="font-semibold">
                 youssef@insea
               </span>
@@ -123,7 +138,7 @@ export function DeployIntro({ active, onComplete }: DeployIntroProps) {
               <span>deploy --env production --portfolio</span>
               <span
                 aria-hidden="true"
-                className="terminal-caret"
+                className="terminal-caret ml-1"
                 data-running="true"
               />
             </p>

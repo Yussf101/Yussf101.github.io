@@ -5,7 +5,7 @@ export interface BrandSegment {
   brand: BrandHighlightKind | null;
 }
 
-const BRAND_PATTERN = /\b(INSEA|Orange)\b/g;
+const BRAND_PATTERN = /\b(INSEA|Orange Maroc|Orange)\b/g;
 
 export function splitBrandSegments(text: string): BrandSegment[] {
   if (!text) return [];

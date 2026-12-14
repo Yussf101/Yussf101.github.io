@@ -200,7 +200,7 @@ export function buildJourneyRoadPath(points: Point2D[]): string {
       d += ` C ${midX} ${p0.y}, ${midX} ${p1.y}, ${p1.x} ${p1.y}`;
     } else {
       const midY = (p0.y + p1.y) / 2;
-      d += ` C ${p0.x + 28} ${midY}, ${p0.x - 20} ${midY}, ${p1.x} ${p1.y}`;
+      d += ` C ${p0.x + 14} ${midY}, ${p0.x - 14} ${midY}, ${p1.x} ${p1.y}`;
     }
   }
   return d;

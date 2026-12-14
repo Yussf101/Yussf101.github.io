@@ -1,37 +1,84 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowUpRight, Check, Copy, Github, Linkedin } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { AlertCircle, ArrowUpRight, Check, Copy, Github, Linkedin } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, UI_COPY } from "@/data/portfolio";
 import { buildGmailComposeHref, buildMailtoHref } from "@/lib/motionMath";
 import { BrandText } from "./BrandText";
 import { WaveIcon } from "./WaveIcon";
 
+interface FieldErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
+
 export function ContactSection() {
   const { lang } = usePortfolio();
   const [copied, setCopied] = useState(false);
+  const [copyFeedback, setCopyFeedback] = useState<string>("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [formStatus, setFormStatus] = useState<string>("");
+
+  const nameRef = useRef<HTMLInputElement | null>(null);
+  const emailRef = useRef<HTMLInputElement | null>(null);
+  const messageRef = useRef<HTMLTextAreaElement | null>(null);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(CANDIDATE.email);
+      setCopied(true);
+      setCopyFeedback(UI_COPY.contact.copiedMessage[lang]);
+      window.setTimeout(() => {
+        setCopied(false);
+        setCopyFeedback("");
+      }, 2400);
     } catch {
-      // Fallback ignored if clipboard blocked
+      setCopied(false);
+      setCopyFeedback(
+        lang === "fr"
+          ? `Copie bloquée — sélectionnez ${CANDIDATE.email} ci-dessus.`
+          : `Copy blocked — select ${CANDIDATE.email} above.`
+      );
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2400);
   };
 
   const validateDraft = () => {
+    const nextErrors: FieldErrors = {};
+    if (!name.trim()) {
+      nextErrors.name =
+        lang === "fr" ? "Veuillez indiquer votre nom." : "Please enter your name.";
+    }
     const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-    if (!name.trim() || !isValidEmail || !message.trim()) {
+    if (!isValidEmail) {
+      nextErrors.email =
+        lang === "fr"
+          ? "Veuillez saisir une adresse email valide."
+          : "Please enter a valid email address.";
+    }
+    if (!message.trim()) {
+      nextErrors.message =
+        lang === "fr" ? "Veuillez écrire un court message." : "Please write a short message.";
+    }
+
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
       setFormStatus(UI_COPY.contact.formMissingError[lang]);
+      if (nextErrors.name) {
+        nameRef.current?.focus();
+      } else if (nextErrors.email) {
+        emailRef.current?.focus();
+      } else if (nextErrors.message) {
+        messageRef.current?.focus();
+      }
       return false;
     }
+
     return true;
   };
 
@@ -109,7 +156,7 @@ export function ContactSection() {
               className="block min-h-[20px] text-xs font-medium"
               style={{ color: "var(--sc-ink-soft)" }}
             >
-              {copied ? UI_COPY.contact.copiedMessage[lang] : ""}
+              {copyFeedback}
             </span>
           </div>
 
@@ -150,41 +197,79 @@ export function ContactSection() {
             <div>
               <label htmlFor="contact-name">{UI_COPY.contact.formNameLabel[lang]}</label>
               <input
+                ref={nameRef}
                 id="contact-name"
                 type="text"
+                autoComplete="name"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                }}
                 placeholder={UI_COPY.contact.formNamePlaceholder[lang]}
+                aria-invalid={errors.name ? "true" : undefined}
+                aria-describedby={errors.name ? "contact-name-error" : undefined}
                 className="contact-input"
                 required
               />
+              {errors.name && (
+                <p id="contact-name-error" role="alert" className="contact-field-error">
+                  <AlertCircle size={14} aria-hidden="true" className="shrink-0" />
+                  <span>{errors.name}</span>
+                </p>
+              )}
             </div>
 
             <div>
               <label htmlFor="contact-email">{UI_COPY.contact.formEmailLabel[lang]}</label>
               <input
+                ref={emailRef}
                 id="contact-email"
                 type="email"
+                autoComplete="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                }}
                 placeholder={UI_COPY.contact.formEmailPlaceholder[lang]}
+                aria-invalid={errors.email ? "true" : undefined}
+                aria-describedby={errors.email ? "contact-email-error" : undefined}
                 className="contact-input"
                 required
               />
+              {errors.email && (
+                <p id="contact-email-error" role="alert" className="contact-field-error">
+                  <AlertCircle size={14} aria-hidden="true" className="shrink-0" />
+                  <span>{errors.email}</span>
+                </p>
+              )}
             </div>
           </div>
 
           <div>
             <label htmlFor="contact-message">{UI_COPY.contact.formMsgLabel[lang]}</label>
             <textarea
+              ref={messageRef}
               id="contact-message"
               rows={4}
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+              }}
               placeholder={UI_COPY.contact.formMsgPlaceholder[lang]}
+              aria-invalid={errors.message ? "true" : undefined}
+              aria-describedby={errors.message ? "contact-message-error" : undefined}
               className="contact-input min-h-[148px] resize-y"
               required
             />
+            {errors.message && (
+              <p id="contact-message-error" role="alert" className="contact-field-error">
+                <AlertCircle size={14} aria-hidden="true" className="shrink-0" />
+                <span>{errors.message}</span>
+              </p>
+            )}
           </div>
 
           <div className="space-y-3">
@@ -216,6 +301,12 @@ export function ContactSection() {
                 </WaveIcon>
               </button>
             </div>
+
+            <p className="text-xs m-0" style={{ color: "var(--sc-ink-soft)" }}>
+              {lang === "fr"
+                ? "Ouvre un brouillon pré-rempli dans votre messagerie ou Gmail — sans compte requis."
+                : "Opens a pre-filled draft in your email app or Gmail — no account required."}
+            </p>
 
             {formStatus && (
               <p role="status" aria-live="polite" className="text-xs sm:text-sm m-0" style={{ color: "var(--sc-ink-soft)" }}>

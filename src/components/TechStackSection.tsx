@@ -4,21 +4,26 @@ import React from "react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { SKILL_GROUPS, UI_COPY } from "@/data/portfolio";
 
+interface MosaicTag {
+  label: string;
+  isCore: boolean;
+}
+
 /**
- * Interleaves core and secondary skills so indices 0, 4, 8... align cleanly
- * with `.skills-type-mosaic li:nth-child(4n + 1)` inverted blocks.
+ * Interleaves core and secondary skills for balanced visual rhythm
+ * while preserving explicit `isCore` metadata (no brittle `:nth-child` stride).
  */
-function buildMosaicTags(coreTags: string[], secondaryTags: string[]): string[] {
-  const result: string[] = [];
+function buildMosaicTags(coreTags: string[], secondaryTags: string[]): MosaicTag[] {
+  const result: MosaicTag[] = [];
   let c = 0;
   let s = 0;
   while (c < coreTags.length || s < secondaryTags.length) {
     if (result.length % 4 === 0 && c < coreTags.length) {
-      result.push(coreTags[c++]);
+      result.push({ label: coreTags[c++], isCore: true });
     } else if (s < secondaryTags.length) {
-      result.push(secondaryTags[s++]);
+      result.push({ label: secondaryTags[s++], isCore: false });
     } else if (c < coreTags.length) {
-      result.push(coreTags[c++]);
+      result.push({ label: coreTags[c++], isCore: true });
     }
   }
   return result;
@@ -53,7 +58,9 @@ export function TechStackSection() {
 
               <ul className="skills-type-mosaic">
                 {tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
+                  <li key={tag.label} data-core={tag.isCore ? "true" : undefined}>
+                    {tag.label}
+                  </li>
                 ))}
               </ul>
             </article>
