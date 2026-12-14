@@ -90,10 +90,12 @@ export interface MailtoDraftInput {
   lang: "en" | "fr";
 }
 
-/**
- * Builds a properly encoded mailto: URL in JavaScript (avoids HTML form action="mailto:" warnings).
- */
-export function buildMailtoHref({ to, name, email, message, lang }: MailtoDraftInput): string {
+function composeEmailParts({
+  name,
+  email,
+  message,
+  lang,
+}: Omit<MailtoDraftInput, "to">): { subject: string; body: string } {
   const cleanName = name.trim();
   const cleanEmail = email.trim();
   const cleanMessage = message.trim();
@@ -124,12 +126,25 @@ export function buildMailtoHref({ to, name, email, message, lang }: MailtoDraftI
           `Email: ${cleanEmail}`,
         ];
 
-  const params = new URLSearchParams({
-    subject,
-    body: bodyLines.join("\n"),
-  });
+  return { subject, body: bodyLines.join("\n") };
+}
+
+/**
+ * Builds a properly encoded mailto: URL in JavaScript (avoids HTML form action="mailto:" warnings).
+ */
+export function buildMailtoHref({ to, name, email, message, lang }: MailtoDraftInput): string {
+  const { subject, body } = composeEmailParts({ name, email, message, lang });
+  const params = new URLSearchParams({ subject, body });
 
   return `mailto:${encodeURIComponent(to)}?${params.toString().replace(/\+/g, "%20")}`;
+}
+
+/**
+ * Builds a zero-account Gmail Web compose URL pre-filled with the validated contact form fields.
+ */
+export function buildGmailComposeHref({ to, name, email, message, lang }: MailtoDraftInput): string {
+  const { subject, body } = composeEmailParts({ name, email, message, lang });
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 const SCRAMBLE_GLYPHS = "#/>[]_01*+";

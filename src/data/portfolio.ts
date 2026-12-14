@@ -210,7 +210,7 @@ export const UI_COPY = {
     heading: { en: "Let's talk.", fr: "Discutons." },
     subtitle: {
       en: "Open to 4–6 month DevOps, Cloud & SRE PFE internships starting Feb/Mar 2027 (INSEA convention ready).",
-      fr: "Ouvert aux stages PFE DevOps, Cloud & SRE de 4 à 6 mois (début 2027, convention INSEA prête).",
+      fr: "Ouvert aux stages PFE DevOps, Cloud & Networking de 4 à 6 mois (début 2027, convention INSEA prête).",
     },
     copyEmailAria: { en: "Copy email address", fr: "Copier l'adresse email" },
     copiedMessage: {
@@ -227,6 +227,7 @@ export const UI_COPY = {
       fr: "Sujet PFE, équipe Cloud/DevOps, créneau d'entretien...",
     },
     formSubmit: { en: "Create email draft", fr: "Préparer l'email" },
+    formGmailFallback: { en: "Open in Gmail", fr: "Ouvrir dans Gmail" },
     formMissingError: {
       en: "Please enter your name, a valid email, and a short message.",
       fr: "Veuillez renseigner votre nom, un email valide et un message.",
@@ -234,6 +235,10 @@ export const UI_COPY = {
     formOpenedStatus: {
       en: "Email draft opened in your mail client.",
       fr: "Brouillon d'email ouvert dans votre messagerie.",
+    },
+    formGmailOpenedStatus: {
+      en: "Gmail compose opened in a new tab.",
+      fr: "Brouillon Gmail ouvert dans un nouvel onglet.",
     },
   },
   footer: {

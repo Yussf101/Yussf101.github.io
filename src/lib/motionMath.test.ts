@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  buildGmailComposeHref,
   buildJourneyRoadPath,
   buildMailtoHref,
   clamp,
@@ -97,6 +98,29 @@ test("buildMailtoHref composes safe mailto link in EN and FR", () => {
     lang: "fr",
   });
   assert.ok(hrefFr.includes("Contact%20Portfolio"));
+});
+
+test("buildGmailComposeHref composes pre-filled Gmail URL in EN and FR", () => {
+  const enUrl = buildGmailComposeHref({
+    to: CANDIDATE.email,
+    name: "Nadia",
+    email: "nadia@orange.com",
+    message: "PFE interview",
+    lang: "en",
+  });
+  assert.ok(enUrl.startsWith("https://mail.google.com/mail/?view=cm&fs=1&to=youssef.ftaymi%40gmail.com"));
+  assert.ok(enUrl.includes("su=Portfolio%20Inquiry"));
+  assert.ok(enUrl.includes("body=Hi%20Youssef"));
+
+  const frUrl = buildGmailComposeHref({
+    to: CANDIDATE.email,
+    name: "Karim",
+    email: "karim@orange.com",
+    message: "Stage PFE",
+    lang: "fr",
+  });
+  assert.ok(frUrl.includes("su=Contact%20Portfolio"));
+  assert.ok(frUrl.includes("body=Bonjour%20Youssef"));
 });
 
 test("portfolio content integrity (bilingual completeness, 3 skills, 4 projects, 5 timeline stops)", () => {

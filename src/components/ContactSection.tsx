@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { ArrowUpRight, Check, Copy, Github, Linkedin } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, UI_COPY } from "@/data/portfolio";
-import { buildMailtoHref } from "@/lib/motionMath";
+import { buildGmailComposeHref, buildMailtoHref } from "@/lib/motionMath";
 import { BrandText } from "./BrandText";
 import { WaveIcon } from "./WaveIcon";
 
@@ -26,13 +26,18 @@ export function ContactSection() {
     window.setTimeout(() => setCopied(false), 2400);
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const validateDraft = () => {
     const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
     if (!name.trim() || !isValidEmail || !message.trim()) {
       setFormStatus(UI_COPY.contact.formMissingError[lang]);
-      return;
+      return false;
     }
+    return true;
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!validateDraft()) return;
 
     const href = buildMailtoHref({
       to: CANDIDATE.email,
@@ -43,6 +48,20 @@ export function ContactSection() {
     });
     setFormStatus(UI_COPY.contact.formOpenedStatus[lang]);
     window.location.href = href;
+  };
+
+  const handleOpenGmail = () => {
+    if (!validateDraft()) return;
+
+    const href = buildGmailComposeHref({
+      to: CANDIDATE.email,
+      name,
+      email,
+      message,
+      lang,
+    });
+    setFormStatus(UI_COPY.contact.formGmailOpenedStatus[lang]);
+    window.open(href, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -168,17 +187,35 @@ export function ContactSection() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <button
-              type="submit"
-              className="draft-button wave-target inline-flex items-center gap-2.5 min-h-[56px] px-[22px] py-4 rounded-[6px] text-[17px] font-semibold tracking-[-0.015em] cursor-pointer transition hover:opacity-90"
-              style={{ backgroundColor: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
-            >
-              <span>{UI_COPY.contact.formSubmit[lang]}</span>
-              <WaveIcon size={17}>
-                <ArrowUpRight size={17} />
-              </WaveIcon>
-            </button>
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                className="draft-button wave-target inline-flex items-center gap-2.5 min-h-[56px] px-[22px] py-4 rounded-[6px] text-[17px] font-semibold tracking-[-0.015em] cursor-pointer transition hover:opacity-90"
+                style={{ backgroundColor: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
+              >
+                <span>{UI_COPY.contact.formSubmit[lang]}</span>
+                <WaveIcon size={17}>
+                  <ArrowUpRight size={17} />
+                </WaveIcon>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleOpenGmail}
+                className="wave-target inline-flex items-center gap-2.5 min-h-[56px] px-[22px] py-4 rounded-[6px] text-[17px] font-semibold tracking-[-0.015em] border cursor-pointer transition hover:opacity-75"
+                style={{
+                  borderColor: "var(--sc-ink)",
+                  backgroundColor: "transparent",
+                  color: "var(--sc-ink)",
+                }}
+              >
+                <span>{UI_COPY.contact.formGmailFallback[lang]}</span>
+                <WaveIcon size={17}>
+                  <ArrowUpRight size={17} />
+                </WaveIcon>
+              </button>
+            </div>
 
             {formStatus && (
               <p role="status" aria-live="polite" className="text-xs sm:text-sm m-0" style={{ color: "var(--sc-ink-soft)" }}>
