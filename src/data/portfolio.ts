@@ -135,7 +135,7 @@ export const UI_COPY = {
     line1: "< DEVOPS &",
     line2: "CLOUD />",
     yearBadge: "©2026/2027",
-    terminalTag: "/DEVOPS, CLOUD & NETWORKING",
+    terminalTag: "/DEVOPS, CLOUD, NETWORKING & SOFTWARE ENGINEERING",
     portraitAria: {
       en: "Jump to biography",
       fr: "Aller à la biographie",
