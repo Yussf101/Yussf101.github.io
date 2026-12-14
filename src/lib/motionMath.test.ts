@@ -11,6 +11,8 @@ import {
   smoothstep,
 } from "./motionMath.ts";
 import { CANDIDATE, PROJECTS, SKILL_GROUPS, TIMELINE_STOPS } from "../data/portfolio.ts";
+import { createGitOpsFooterRenderer } from "./footerScenes.ts";
+import { splitBrandSegments } from "./brandHighlight.ts";
 
 test("clamp bounds values cleanly", () => {
   assert.equal(clamp(-2, 0, 1), 0);
@@ -145,4 +147,34 @@ test("buildJourneyRoadPath creates horizontal and vertical cubic Bezier curves",
     { x: 19, y: 511 },
   ]);
   assert.equal(vert, "M 19 19 C 47 161, -1 161, 19 303 C 47 407, -1 407, 19 511");
+});
+
+test("createGitOpsFooterRenderer exposes a valid draw loop", () => {
+  const renderer = createGitOpsFooterRenderer();
+  assert.equal(typeof renderer.draw, "function");
+});
+
+test("splitBrandSegments highlights INSEA in green and Orange in orange", () => {
+  assert.deepEqual(splitBrandSegments("INSEA"), [{ text: "INSEA", brand: "insea" }]);
+  assert.deepEqual(splitBrandSegments("Orange Maroc"), [
+    { text: "Orange", brand: "orange" },
+    { text: " Maroc", brand: null },
+  ]);
+  assert.deepEqual(
+    splitBrandSegments("Orange Maroc internships & INSEA path"),
+    [
+      { text: "Orange", brand: "orange" },
+      { text: " Maroc internships & ", brand: null },
+      { text: "INSEA", brand: "insea" },
+      { text: " path", brand: null },
+    ]
+  );
+  assert.deepEqual(
+    splitBrandSegments("Applying to Orange Business."),
+    [
+      { text: "Applying to ", brand: null },
+      { text: "Orange", brand: "orange" },
+      { text: " Business.", brand: null },
+    ]
+  );
 });

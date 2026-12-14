@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { TIMELINE_STOPS, UI_COPY } from "@/data/portfolio";
 import { buildJourneyRoadPath, type Point2D } from "@/lib/motionMath";
+import { BrandText } from "./BrandText";
 
 function getDesktopOffsetClass(index: number): string {
   if (index === 1 || index === 3) return "journey-stop-trough";
@@ -101,8 +102,12 @@ export function ExperienceTimelineSection() {
           className="text-[19px] leading-[1.45] text-left sm:text-right m-0"
           style={{ color: "var(--sc-ink-soft)" }}
         >
-          <span className="block">{UI_COPY.experience.captionLine1[lang]}</span>
-          <span className="block">{UI_COPY.experience.captionLine2[lang]}</span>
+          <span className="block">
+            <BrandText text={UI_COPY.experience.captionLine1[lang]} />
+          </span>
+          <span className="block">
+            <BrandText text={UI_COPY.experience.captionLine2[lang]} />
+          </span>
         </p>
       </div>
 
@@ -151,7 +156,7 @@ export function ExperienceTimelineSection() {
               <h3>{stop.role[lang]}</h3>
 
               <p className="journey-place">
-                {stop.organization}
+                <BrandText text={stop.organization} />
                 <span>{stop.location[lang]}</span>
               </p>
 

@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, Copy, Github, Linkedin } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, UI_COPY } from "@/data/portfolio";
 import { buildMailtoHref } from "@/lib/motionMath";
+import { BrandText } from "./BrandText";
 import { WaveIcon } from "./WaveIcon";
 
 export function ContactSection() {
@@ -51,7 +52,9 @@ export function ContactSection() {
         <div className="contact-opening lg:col-span-5 space-y-6" data-sc-cue>
           <h2>{UI_COPY.contact.heading[lang]}</h2>
 
-          <p>{UI_COPY.contact.subtitle[lang]}</p>
+          <p>
+            <BrandText text={UI_COPY.contact.subtitle[lang]} />
+          </p>
 
           <div className="space-y-2 pt-4">
             <div className="flex flex-wrap items-center gap-3">
@@ -169,7 +172,7 @@ export function ContactSection() {
             <button
               type="submit"
               className="draft-button wave-target inline-flex items-center gap-2.5 min-h-[56px] px-[22px] py-4 rounded-[6px] text-[17px] font-semibold tracking-[-0.015em] cursor-pointer transition hover:opacity-90"
-              style={{ backgroundColor: "var(--sc-ink)", color: "var(--sc-canvas)" }}
+              style={{ backgroundColor: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
             >
               <span>{UI_COPY.contact.formSubmit[lang]}</span>
               <WaveIcon size={17}>

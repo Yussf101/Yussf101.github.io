@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, FileText, X } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, PROJECTS, UI_COPY, type ProjectItem } from "@/data/portfolio";
+import { BrandText } from "./BrandText";
 import { InteractiveArchDiagram } from "./InteractiveArchDiagram";
 import { ProjectCoverArtwork } from "./ProjectCoverSvgs";
 import { WaveIcon } from "./WaveIcon";
@@ -23,7 +24,7 @@ function ProjectDetailsBody({
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-wider mb-1" style={{ color: "var(--sc-ink-soft)" }}>
-            {project.roleOrContext[lang]}
+            <BrandText text={project.roleOrContext[lang]} />
           </p>
           <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] m-0">
             {project.title[lang]}
@@ -70,7 +71,7 @@ function ProjectDetailsBody({
                 target="_blank"
                 rel="noreferrer"
                 className="wave-target inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] text-sm font-semibold"
-                style={{ backgroundColor: "var(--sc-ink)", color: "var(--sc-canvas)" }}
+                style={{ backgroundColor: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
               >
                 <span>{UI_COPY.projects.repoButtonLabel[lang]}</span>
                 <WaveIcon size={16}>
@@ -171,7 +172,7 @@ function ProjectDetailsBody({
                 target="_blank"
                 rel="noreferrer"
                 className="wave-target inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] text-sm font-semibold"
-                style={{ backgroundColor: "var(--sc-ink)", color: "var(--sc-canvas)" }}
+                style={{ backgroundColor: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
               >
                 <span>{UI_COPY.projects.sourceButtonLabel[lang]}</span>
                 <WaveIcon size={16}>

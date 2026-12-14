@@ -5,6 +5,7 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, UI_COPY } from "@/data/portfolio";
 import { clamp, computePortraitFrame, damp } from "@/lib/motionMath";
+import { BrandText } from "./BrandText";
 import { HeroWebGLBackground } from "./HeroWebGLBackground";
 import { ScrambleTitle } from "./ScrambleTitle";
 import { WaveIcon } from "./WaveIcon";
@@ -242,7 +243,9 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
             <div className="bio-current">
               <span className="bio-current-label">{UI_COPY.biography.studyingLabel[lang]}</span>
               <p>
-                <strong className="block">{UI_COPY.biography.institution}</strong>
+                <strong className="block">
+                  <BrandText text={UI_COPY.biography.institution} />
+                </strong>
                 <span className="block">{UI_COPY.biography.major[lang]}</span>
                 <span className="block">{CANDIDATE.location[lang]}</span>
               </p>
@@ -270,7 +273,7 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
               <a
                 href="#projects"
                 className="wave-target inline-flex items-center gap-3 px-4 min-h-[52px] rounded-[6px] text-base font-semibold tracking-[-0.025em] transition hover:opacity-85"
-                style={{ backgroundColor: "var(--sc-ink)", color: "var(--sc-canvas)" }}
+                style={{ backgroundColor: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
               >
                 <span>{UI_COPY.biography.exploreCta[lang]}</span>
                 <WaveIcon size={18}>
