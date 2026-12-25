@@ -1184,6 +1184,23 @@ div[id] {
   cursor: pointer;
 }
 
+.folder-github-link {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid var(--sc-hairline-strong);
+  color: var(--sc-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.folder-github-link:hover {
+  background: var(--sc-surface);
+  border-color: var(--sc-ink);
+}
+
 .project-details-panel {
   border-top: 1px solid var(--line);
   margin-top: 40px;

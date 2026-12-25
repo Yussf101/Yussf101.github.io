@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, FileText, Lock, X } from "lucide-react";
+import { ArrowUpRight, FileText, Github, Lock, X } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, PROJECTS, UI_COPY, type ProjectItem } from "@/data/portfolio";
 import { BrandText } from "./BrandText";
@@ -31,15 +31,34 @@ function ProjectDetailsBody({
           </h3>
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={UI_COPY.projects.closePanelLabel[lang]}
-          className="w-10 h-10 rounded-full border inline-flex items-center justify-center shrink-0 cursor-pointer transition hover:opacity-75"
-          style={{ borderColor: "var(--sc-hairline-strong)", color: "var(--sc-ink)" }}
-        >
-          <X size={18} />
-        </button>
+        <div className="flex items-center gap-2.5 shrink-0">
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${project.title[lang]} — GitHub`}
+              className="wave-target inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border text-sm font-medium transition hover:opacity-75"
+              style={{ borderColor: "var(--sc-hairline-strong)", color: "var(--sc-ink)" }}
+            >
+              <Github size={15} aria-hidden="true" />
+              <span className="hidden sm:inline">GitHub</span>
+              <WaveIcon size={14}>
+                <ArrowUpRight size={14} />
+              </WaveIcon>
+            </a>
+          )}
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={UI_COPY.projects.closePanelLabel[lang]}
+            className="w-10 h-10 rounded-full border inline-flex items-center justify-center shrink-0 cursor-pointer transition hover:opacity-75"
+            style={{ borderColor: "var(--sc-hairline-strong)", color: "var(--sc-ink)" }}
+          >
+            <X size={18} />
+          </button>
+        </div>
       </div>
 
       {project.caseStudy ? (
@@ -371,15 +390,33 @@ export function FeaturedProjectsSection() {
 
               <div className="folder-caption">
                 <span className="truncate">{project.stackSummary}</span>
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={(e) => toggleProject(project.id, e.currentTarget)}
-                  className="folder-caption-action shrink-0 transition hover:opacity-70"
-                >
-                  <span>{isOpen ? (lang === "fr" ? "Fermer" : "Close") : project.ctaLabel[lang]}</span>
-                  {isOpen ? <X size={14} /> : <ArrowUpRight size={14} />}
-                </button>
+                <div className="inline-flex items-center gap-2.5 shrink-0">
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="folder-github-link"
+                      title="GitHub"
+                      aria-label={
+                        lang === "fr"
+                          ? `Ouvrir ${project.title.fr} sur GitHub`
+                          : `Open ${project.title.en} on GitHub`
+                      }
+                    >
+                      <Github size={15} strokeWidth={2} aria-hidden="true" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={(e) => toggleProject(project.id, e.currentTarget)}
+                    className="folder-caption-action shrink-0 transition hover:opacity-70"
+                  >
+                    <span>{isOpen ? (lang === "fr" ? "Fermer" : "Close") : project.ctaLabel[lang]}</span>
+                    {isOpen ? <X size={14} /> : <ArrowUpRight size={14} />}
+                  </button>
+                </div>
               </div>
 
               {/* Mobile inline expansion directly underneath the tapped folder */}
