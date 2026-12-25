@@ -22,19 +22,25 @@ export function ProjectCoverArtwork({ variant }: { variant: ProjectItem["coverVa
     );
   }
 
-  if (variant === "grafana") {
+  if (variant === "kubeops") {
     return (
-      <svg viewBox="0 0 420 280" className="w-full h-auto rounded-xl border" style={{ borderColor: "var(--sc-hairline-strong)", backgroundColor: "var(--sc-surface)" }} role="img" aria-label="Grafana and Prometheus Linux monitoring cover">
+      <svg viewBox="0 0 420 280" className="w-full h-auto rounded-xl border" style={{ borderColor: "var(--sc-hairline-strong)", backgroundColor: "var(--sc-surface)" }} role="img" aria-label="KubeOps Agent DevSecOps and Kubernetes cover">
         <rect x="24" y="24" width="372" height="232" rx="10" fill="var(--sc-canvas)" stroke="var(--sc-hairline)" />
-        <text x="44" y="54" fontSize="12" fontWeight="700" fill="var(--sc-ink)">LINUX TELEMETRY STACK (V1)</text>
-        <text x="44" y="74" fontSize="12" fill="var(--sc-ink-soft)">Prometheus · Grafana · Node Exporter</text>
-        <polyline points="48,184 96,154 142,164 188,122 238,136 286,102 340,116 372,94" fill="none" stroke="var(--sc-ink)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="44" y="202" width="102" height="30" rx="5" fill="var(--sc-ink)" />
-        <text x="95" y="221" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--sc-canvas)">CPU / RAM</text>
-        <rect x="158" y="202" width="102" height="30" rx="5" fill="var(--sc-surface)" stroke="var(--sc-hairline-strong)" />
-        <text x="209" y="221" textAnchor="middle" fontSize="12" fill="var(--sc-ink)">Disk I/O</text>
-        <rect x="272" y="202" width="104" height="30" rx="5" fill="var(--sc-surface)" stroke="var(--sc-hairline-strong)" />
-        <text x="324" y="221" textAnchor="middle" fontSize="12" fill="var(--sc-ink)">Network</text>
+        <text x="44" y="54" fontSize="12" fontWeight="700" fill="var(--sc-ink)">KUBEOPS AGENT · DEVSECOPS</text>
+        <text x="44" y="74" fontSize="12" fill="var(--sc-ink-soft)">ChatOps → CI/CD Gates → AKS / Helm</text>
+        <rect x="44" y="100" width="96" height="58" rx="6" fill="var(--sc-ink)" />
+        <text x="92" y="126" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--sc-canvas)">AI Agent</text>
+        <text x="92" y="143" textAnchor="middle" fontSize="10" fill="var(--sc-canvas)">Pydantic · TTL</text>
+        <line x1="140" y1="129" x2="164" y2="129" stroke="var(--sc-ink)" strokeWidth="2" />
+        <rect x="164" y="100" width="96" height="58" rx="6" fill="var(--sc-surface)" stroke="var(--sc-ink)" strokeWidth="1.5" />
+        <text x="212" y="126" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--sc-ink)">Sec Gates</text>
+        <text x="212" y="143" textAnchor="middle" fontSize="10" fill="var(--sc-ink-soft)">Trivy · OPA</text>
+        <line x1="260" y1="129" x2="284" y2="129" stroke="var(--sc-ink)" strokeWidth="2" />
+        <rect x="284" y="100" width="92" height="58" rx="6" fill="var(--sc-surface)" stroke="var(--sc-hairline-strong)" />
+        <text x="330" y="126" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--sc-ink)">AKS / Helm</text>
+        <text x="330" y="143" textAnchor="middle" fontSize="10" fill="var(--sc-ink-soft)">NetworkPolicy</text>
+        <rect x="44" y="182" width="332" height="46" rx="6" fill="var(--sc-surface)" stroke="var(--sc-hairline)" />
+        <text x="60" y="210" fontSize="12" fill="var(--sc-ink-soft)">Terraform OIDC · Key Vault · SHA-256 Audit</text>
       </svg>
     );
   }

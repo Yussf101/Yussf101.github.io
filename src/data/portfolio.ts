@@ -25,7 +25,7 @@ export interface DiagramBranch {
 
 export interface ProjectItem {
   id: string;
-  coverVariant: "monitoring" | "grafana" | "warehouse" | "collab";
+  coverVariant: "monitoring" | "kubeops" | "warehouse" | "collab";
   folderPreviewLines: [string, string];
   title: LocalizedText;
   stackSummary: string;
@@ -467,76 +467,76 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    id: "grafana-stack-v1",
-    coverVariant: "grafana",
-    folderPreviewLines: ["DOCKER STACK", "Prometheus + Grafana"],
+    id: "kubeops-agent",
+    coverVariant: "kubeops",
+    folderPreviewLines: ["KUBERNETES · DEVSECOPS", "AKS · Helm · Trivy · OPA"],
     title: {
-      en: "Multi-VM Monitoring Stack",
-      fr: "Stack Supervision Multi-VM",
+      en: "KubeOps Agent: DevSecOps & Kubernetes",
+      fr: "KubeOps Agent : DevSecOps & Kubernetes",
     },
-    stackSummary: "Prometheus · Grafana · Docker",
+    stackSummary: "AKS · Helm · Terraform · OPA",
     ctaLabel: { en: "View project", fr: "Voir le projet" },
-    repoUrl: "https://github.com/Yussf101/Simple-Monitoring-Stack-with-Grafana",
+    repoUrl: "https://github.com/Yussf101/kubeops-agent",
     roleOrContext: {
-      en: "Orange Maroc Discovery Internship (v1)",
-      fr: "Stage de Découverte Orange Maroc (v1)",
+      en: "Cloud-Native DevSecOps & Kubernetes Platform",
+      fr: "Plateforme DevSecOps & Kubernetes Cloud-Native",
     },
     shortDescription: {
-      en: "Containerized system supervision baseline built for Orange Maroc Operations to monitor CPU, RAM, disk I/O, and network interfaces across physical and virtual Linux servers.",
-      fr: "Socle conteneurisé de supervision système conçu chez Orange Maroc pour suivre CPU, RAM, disque et interfaces réseau sur serveurs Linux physiques et virtuels.",
+      en: "ChatOps self-service platform deploying to Kubernetes (kind and Azure AKS/ACR) via Terraform (encrypted Remote State, OIDC, Key Vault) and hardened Helm, backed by keyless GitHub Actions DevSecOps gates and a guardrailed Python AI agent.",
+      fr: "Plateforme ChatOps déployant sur Kubernetes (kind et Azure AKS/ACR) via Terraform (Remote State chiffré, OIDC, Key Vault) et Helm durci, avec pipelines GitHub Actions OIDC (gates DevSecOps) et agent IA Python encadré.",
     },
-    detailsToggleLabel: { en: "Inside the stack", fr: "Détails de la stack" },
+    detailsToggleLabel: { en: "Inside the platform", fr: "Détails de la plateforme" },
     highlights: [
       {
-        en: "Containerized Prometheus + Grafana + Node Exporter stack via Docker Compose",
-        fr: "Stack conteneurisée Prometheus + Grafana + Node Exporter sous Docker Compose",
+        en: "Kubernetes provisioning (kind & Azure AKS/ACR) via Terraform (encrypted Remote State, OIDC, Key Vault) & hardened Helm (non-root Docker, NetworkPolicy, rollback)",
+        fr: "Déploiement Kubernetes (kind & Azure AKS/ACR) via Terraform (Remote State chiffré, OIDC, Key Vault) et Helm durci (Docker non-root, NetworkPolicy default-deny, rollback)",
       },
       {
-        en: "Custom PromQL dashboards covering CPU saturation, memory pressure & NIC throughput",
-        fr: "Tableaux de bord PromQL dédiés CPU, mémoire, I/O disque et débit réseau",
+        en: "Keyless GitHub Actions CI/CD with blocking DevSecOps gates: Trivy, OPA/Conftest, Bandit, pip-audit & Gitleaks",
+        fr: "Pipelines GitHub Actions OIDC sans secrets avec gates bloquantes : Trivy, OPA/Conftest, Bandit, pip-audit & Gitleaks",
       },
       {
-        en: "Foundation architecture that directly scaled into Monitoring Platform v2",
-        fr: "Socle initial ayant directement évolué vers la plateforme v2",
+        en: "Guardrailed Python AI agent featuring Pydantic JSON schemas, PII masking, SHA-256 audit trail & automated TTL teardown",
+        fr: "Agent IA Python encadré : validation Pydantic, masquage PII, journal d'audit SHA-256 et destruction automatique par TTL",
       },
     ],
     diagram: {
       title: { en: "Architecture walkthrough", fr: "Parcours d'architecture" },
       branches: [
         {
-          id: "scrape",
-          label: { en: "Linux Exporters", fr: "Exporters Linux" },
-          topPill: { en: "Host Metrics (:9100)", fr: "Métriques Hôtes (:9100)" },
+          id: "infra-helm",
+          label: { en: "Infra & Helm", fr: "Infra & Helm" },
+          topPill: { en: "Terraform OIDC + Key Vault", fr: "Terraform OIDC + Key Vault" },
           leftNode: {
-            title: "Node Exporter",
-            subtitle: { en: "CPU, RAM, Disk & Net stats", fr: "Métriques CPU, RAM, Disque, Réseau" },
+            title: "Azure AKS / ACR & kind",
+            subtitle: { en: "Encrypted remote state", fr: "Remote State chiffré" },
           },
           rightNode: {
-            title: "Grafana Dashboards",
-            subtitle: { en: "PromQL fleet visualization", fr: "Visualisation PromQL" },
+            title: "Hardened Helm",
+            subtitle: { en: "Non-root, NetworkPolicy & rollback", fr: "Non-root, NetworkPolicy & rollback" },
           },
           activeBranch: "left",
           caption: {
-            en: "Node Exporter agents expose kernel and network metrics across physical and virtual Linux nodes.",
-            fr: "Node Exporter expose les métriques système et réseau sur chaque serveur Linux physique ou virtuel.",
+            en: "Terraform provisions AKS/ACR with OIDC and Key Vault while hardened Helm charts enforce default-deny NetworkPolicies.",
+            fr: "Terraform provisionne AKS/ACR via OIDC et Key Vault pendant que Helm applique des NetworkPolicies default-deny.",
           },
         },
         {
-          id: "visualize",
-          label: { en: "Grafana Dashboards", fr: "Tableaux Grafana" },
-          topPill: { en: "PromQL Time Series", fr: "Séries Temporelles PromQL" },
+          id: "devsecops-agent",
+          label: { en: "DevSecOps & AI Agent", fr: "DevSecOps & Agent IA" },
+          topPill: { en: "Keyless GitHub Actions", fr: "GitHub Actions OIDC" },
           leftNode: {
-            title: "Node Exporter",
-            subtitle: { en: "Pull-based scrape targets", fr: "Cibles collectées en pull" },
+            title: "Blocking Security Gates",
+            subtitle: { en: "Trivy, OPA/Conftest, Gitleaks", fr: "Trivy, OPA/Conftest, Gitleaks" },
           },
           rightNode: {
-            title: "Grafana Dashboards",
-            subtitle: { en: "Multi-VM threshold panels", fr: "Panneaux seuils multi-VM" },
+            title: "Python AI Agent",
+            subtitle: { en: "Pydantic, PII mask, SHA-256 & TTL", fr: "Pydantic, masquage PII, SHA-256 & TTL" },
           },
           activeBranch: "right",
           caption: {
-            en: "Prometheus aggregates time-series data queried by templated Grafana host dashboards.",
-            fr: "Prometheus agrège les séries temporelles interrogées par des tableaux de bord Grafana paramétrés.",
+            en: "Every release passes Trivy/OPA/Bandit gates before the Pydantic-guardrailed agent executes with SHA-256 audit logs and TTL teardown.",
+            fr: "Chaque release passe les gates Trivy/OPA/Bandit avant l'exécution de l'agent Pydantic avec audit SHA-256 et destruction TTL.",
           },
         },
       ],

@@ -144,9 +144,9 @@ Theme state is controlled via `document.documentElement.dataset.theme` (`"light"
 1. **`monitoring-platform-v2`** — *Hybrid Multi-VM Observability Platform* (Orange Maroc PFA)
    - Full sticky-left / narrative-right editorial case study (`Discovery`, `Ingestion`, `Alerting`, `Delivery`) + interactive 2-branch SVG architecture toggle (`Target Discovery & Kafka` vs `Alerting & CI/CD`).
    - Stack: `FastAPI · Prometheus HTTP SD · Kafka · PostgreSQL · Ansible · GitHub Actions`
-2. **`multi-vm-monitoring-v1`** — *Multi-VM Monitoring Stack* (Orange Maroc Discovery Internship)
-   - Custom SVG cover + static highlights card + interactive 2-branch architecture toggle (`Containerized Exporters` vs `Prometheus & Grafana`).
-   - Stack: `Docker · Prometheus · Grafana · Node Exporter · Linux`
+2. **`kubeops-agent`** — *KubeOps Agent: DevSecOps & Kubernetes*
+   - Custom SVG cover + static highlights card + interactive 2-branch architecture toggle (`Infra & Helm` vs `DevSecOps & AI Agent`).
+   - Stack: `AKS · Helm · Terraform · OPA`
 3. **`telecom-data-warehouse`** — *Telecom Data Warehouse* (INSEA)
    - Custom SVG cover + static highlights card + interactive 2-branch toggle (`Python ETL Ingestion` vs `Star Schema & SQL Marts`) + honest `"Private repo · Architecture walkthrough"` state.
    - Stack: `Python · PostgreSQL · ETL`
