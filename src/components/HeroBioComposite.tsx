@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, UI_COPY } from "@/data/portfolio";
+import { withBasePath } from "@/lib/basePath";
 import { clamp, computePortraitFrame, damp } from "@/lib/motionMath";
 import { BrandText } from "./BrandText";
 import { HeroWebGLBackground } from "./HeroWebGLBackground";
@@ -128,12 +129,16 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
     window.addEventListener("resize", measure, { passive: true });
     rafId = window.requestAnimationFrame(tick);
 
-    return () => {
+    const portraitSrc = withBasePath("/portrait.jpeg");
+
+  return () => {
       ro.disconnect();
       window.removeEventListener("resize", measure);
       window.cancelAnimationFrame(rafId);
     };
   }, []);
+
+  const portraitSrc = withBasePath("/portrait.jpeg");
 
   return (
     <section id="about" data-sc-section className="relative">
@@ -157,7 +162,7 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
           aria-label={UI_COPY.hero.portraitAria[lang]}
         >
           <img
-            src="/portrait.jpeg"
+            src={portraitSrc}
             alt={`${CANDIDATE.fullName} monochrome portrait`}
             className="w-full h-full object-cover grayscale"
           />
@@ -182,14 +187,14 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
         <div ref={cardRef} className="portrait-card" style={{ opacity: 0 }}>
           <div className="portrait-face portrait-face-front">
             <img
-              src="/portrait.jpeg"
+              src={portraitSrc}
               alt={`${CANDIDATE.fullName} monochrome portrait`}
               className="w-full h-full object-cover grayscale"
             />
           </div>
           <div className="portrait-face portrait-face-back">
             <img
-              src="/portrait.jpeg"
+              src={portraitSrc}
               alt=""
               className="w-full h-full object-cover"
             />
@@ -220,7 +225,7 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
 
           <figure ref={bioPortraitRef} className="bio-portrait-target">
             <img
-              src="/portrait.jpeg"
+              src={portraitSrc}
               alt={`${CANDIDATE.fullName} portrait`}
               className="w-full h-full object-cover"
             />
@@ -248,7 +253,7 @@ export function HeroBioComposite({ scrambleTrigger }: HeroBioCompositeProps) {
               </a>
 
               <a
-                href={CANDIDATE.cvFiles[lang]}
+                href={withBasePath(CANDIDATE.cvFiles[lang])}
                 download={CANDIDATE.cvDownloadNames[lang]}
                 className="wave-target inline-flex items-center gap-3 px-4 min-h-[52px] rounded-[6px] text-base font-semibold tracking-[-0.025em] border transition hover:opacity-75"
                 style={{

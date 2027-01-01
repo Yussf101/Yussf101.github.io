@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, UI_COPY } from "@/data/portfolio";
+import { withBasePath } from "@/lib/basePath";
 import { createGitOpsFooterRenderer } from "@/lib/footerScenes";
 import { WaveIcon } from "./WaveIcon";
 
@@ -150,7 +151,7 @@ export function InteractiveFooter() {
               {UI_COPY.nav.secondaryLinks[1].label[lang]}
             </a>
             <a
-              href={CANDIDATE.cvFiles[lang]}
+              href={withBasePath(CANDIDATE.cvFiles[lang])}
               download={CANDIDATE.cvDownloadNames[lang]}
               className="transition hover:opacity-70"
             >

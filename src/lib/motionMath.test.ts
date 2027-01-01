@@ -14,6 +14,7 @@ import {
 import { CANDIDATE, PROJECTS, SKILL_GROUPS, TIMELINE_STOPS } from "../data/portfolio.ts";
 import { createGitOpsFooterRenderer } from "./footerScenes.ts";
 import { splitBrandSegments } from "./brandHighlight.ts";
+import { normalizeBasePath, withBasePath } from "./basePath.ts";
 
 test("clamp bounds values cleanly", () => {
   assert.equal(clamp(-2, 0, 1), 0);
@@ -201,5 +202,20 @@ test("splitBrandSegments highlights INSEA in green and Orange Maroc / Orange in 
       { text: "Orange", brand: "orange" },
       { text: " Business.", brand: null },
     ]
+  );
+});
+
+test("normalizeBasePath and withBasePath support root and GitLab subpath exports", () => {
+  assert.equal(normalizeBasePath(undefined), "");
+  assert.equal(normalizeBasePath(""), "");
+  assert.equal(normalizeBasePath("/"), "");
+  assert.equal(normalizeBasePath("/portfolio"), "/portfolio");
+  assert.equal(normalizeBasePath("portfolio/"), "/portfolio");
+
+  assert.equal(withBasePath("/portrait.jpeg", ""), "/portrait.jpeg");
+  assert.equal(withBasePath("/portrait.jpeg", "/portfolio"), "/portfolio/portrait.jpeg");
+  assert.equal(
+    withBasePath("/cv/CV_Youssef_FATIMI.pdf", "/portfolio/"),
+    "/portfolio/cv/CV_Youssef_FATIMI.pdf"
   );
 });

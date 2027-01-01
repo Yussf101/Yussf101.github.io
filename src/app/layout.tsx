@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { PortfolioProvider } from "@/context/PortfolioContext";
+import { withBasePath } from "@/lib/basePath";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
   description:
     "Portfolio of Youssef FATIMI — Final-year Data & Software Engineering student at INSEA Rabat, specializing in Cloud, DevOps, Linux Observability, and IaC.",
   icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
+    icon: withBasePath("/icon.svg"),
+    shortcut: withBasePath("/icon.svg"),
   },
 };
 

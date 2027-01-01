@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Download, Github, Linkedin, Menu, Moon, Sun, X } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { CANDIDATE, UI_COPY } from "@/data/portfolio";
+import { withBasePath } from "@/lib/basePath";
 import { WaveIcon } from "./WaveIcon";
 
 interface FloatingHeaderProps {
@@ -81,7 +82,7 @@ export function FloatingHeader({ wordmarkAngle, tucked }: FloatingHeaderProps) {
 
   const cvButton = (
     <a
-      href={CANDIDATE.cvFiles[lang]}
+      href={withBasePath(CANDIDATE.cvFiles[lang])}
       download={CANDIDATE.cvDownloadNames[lang]}
       className="header-cv-btn"
       aria-label={cvLabel}
@@ -206,7 +207,7 @@ export function FloatingHeader({ wordmarkAngle, tucked }: FloatingHeaderProps) {
 
           <div className="header-mobile-actions">
             <a
-              href={CANDIDATE.cvFiles[lang]}
+              href={withBasePath(CANDIDATE.cvFiles[lang])}
               download={CANDIDATE.cvDownloadNames[lang]}
               className="header-cv-btn"
               onClick={() => setMobileOpen(false)}
